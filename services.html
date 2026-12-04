@@ -258,10 +258,10 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #fff
     els.forEach(function(e){e.innerHTML=e.getAttribute(l==='ko'?'data-ko':'data-en')});
     imgs.forEach(function(e){e.setAttribute('src',e.getAttribute(l==='ko'?'data-ko-src':'data-en-src'))});
     document.documentElement.lang=l;document.getElementById('langBtn').textContent=l==='ko'?'English':'한국어';
-    try{localStorage.setItem('fv-lang',l)}catch(_){}
+    try{localStorage.setItem('fvLang',l)}catch(_){}
   }
-  var saved=null;try{saved=localStorage.getItem('fv-lang')}catch(_){}
-  var cur=saved||'en';
+  var saved=null;try{saved=localStorage.getItem('fvLang')}catch(_){}
+  var cur=saved?(saved==='ko'?'ko':'en'):(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(z==='Asia/Seoul'||String(navigator.language||'').toLowerCase().indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();
   if(cur==='ko')set('ko');
   document.getElementById('langBtn').addEventListener('click',function(){cur=cur==='ko'?'en':'ko';set(cur)});
 })();

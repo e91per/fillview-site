@@ -5,7 +5,7 @@ const I18N={"ko": {"nav.home": "홈", "nav.features": "기능", "nav.benefits": 
 (function(){
   const LS=['en','ko','zh','es','pt'];
   let lang='en';try{lang=localStorage.getItem('fvLang')||''}catch(e){}
-  if(!LS.includes(lang))lang='en'; /* 기본은 영어, 고른 언어만 기억 */
+  if(!LS.includes(lang))lang=(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(z==='Asia/Seoul'||String(navigator.language||'').toLowerCase().indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})(); /* 기본은 영어, 한국에서 접속하면 한국어, 고른 언어는 기억 */
   /* 거래소 혜택: 한국 거주자에게는 보여 주지 않아요 (주소 끝에 ?all=1 을 붙이면 보여요) */
   const HIDE_KR=true;
   let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
