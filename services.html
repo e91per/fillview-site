@@ -261,7 +261,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #fff
     try{localStorage.setItem('fv-lang',l)}catch(_){}
   }
   var saved=null;try{saved=localStorage.getItem('fv-lang')}catch(_){}
-  var cur=saved||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
+  var cur=saved||'en';
   if(cur==='ko')set('ko');
   document.getElementById('langBtn').addEventListener('click',function(){cur=cur==='ko'?'en':'ko';set(cur)});
 })();

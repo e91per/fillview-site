@@ -89,3 +89,15 @@ h2.sec{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:72px 0 18px;letter-spacing:-.
 @media (max-width:1060px){.bx.third{grid-column:span 6}.bt{grid-column:span 4}}
 @media (max-width:860px){.hero{padding-top:44px}.bx.big,.bx.mid,.bx.third{grid-column:span 12}.bx.big{grid-row:auto}.bt{grid-column:span 6;padding:10px 12px;gap:10px;font-size:.86rem}.bento{gap:10px}h2.sec{margin-top:52px}}
 .xgrid>*{min-width:0}.xtop{flex-wrap:wrap}.xcode{flex-wrap:wrap}.btn.wide{white-space:normal;text-align:center}
+
+/* 언어 메뉴 */
+#lang[hidden]{display:none}
+.lgbox{position:relative}
+.lgbtn{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 16px;border:0;border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer}
+.lgbtn svg{width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.lgbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.lgmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:168px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:2px;z-index:20}
+.lgmenu[hidden]{display:none}
+.lgmenu button{height:44px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
+.lgmenu button:hover{background:var(--chip);color:var(--ink)}
+.lgmenu button[aria-selected=true]{color:var(--acc);font-weight:600}
