@@ -1,4 +1,4 @@
-/* E91 Labs glass kit v1.5.2 (2026-12-07) — shared by every E91 app. Source of truth: safn repo /kit.
+/* E91 Labs glass kit v1.6 (2026-12-07) — shared by every E91 app. Source of truth: safn repo /kit.
    Copy this file and e91-glass.js into an app, set the colour tokens, and map the app's own
    elements with E91Glass.apply({...}) — no markup changes needed.
    Tokens (override on :root or on any container):
@@ -71,6 +71,23 @@ html[data-glass=solid]{--e91-a:.9;--e91-bl:24px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.e91-glass,.e91-pill{background:var(--e91-tint2)!important}}
 /* glass strength stepper (v1.2): a thin line with five small dots and one glass water drop.
    Tap or drag: the drop slides to the step and wobbles when it lands; only the chosen name shows, under it. */
+/* settings bento (v1.6, 2026-12-07): every app's settings use the GrossLab feel — each setting is a small glass card
+   with a grey title, cards sit in a grid (3 columns, 2 on narrow screens), choices are pill buttons stacked in the card
+   (side by side in wide cards). Content stays each app's own; only the arrangement is shared.
+   Markup: <div class="e91-bento"><section class="e91-bc [e91-w2|e91-w3]"><h3>Title</h3><p>note</p><div class="e91-opts [g2]">buttons</div></section></div> */
+.e91-bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(98px,calc((100% - 16px)/3)),1fr));gap:8px;margin:0 0 10px;grid-auto-flow:row dense}
+.e91-bc{min-width:0;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:20px;background:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.04));border:1px solid light-dark(rgba(20,30,40,.08),rgba(255,255,255,.08));box-sizing:border-box}
+.e91-bc.e91-w2{grid-column:span 2}.e91-bc.e91-w3{grid-column:1/-1}
+.e91-bc>h3{margin:0 0 2px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:light-dark(rgba(20,26,34,.58),rgba(255,255,255,.58));text-align:left}
+.e91-bc>p{margin:0;font-size:11.5px;line-height:1.38;color:light-dark(rgba(20,26,34,.5),rgba(255,255,255,.48));text-align:left;overflow-wrap:anywhere}
+.e91-bc>p.c{text-align:center}
+.e91-opts{display:flex;flex-direction:column;gap:5px;min-width:0}
+.e91-bc.e91-w2 .e91-opts,.e91-bc.e91-w3 .e91-opts{flex-direction:row;flex-wrap:wrap}
+.e91-opts.g2{display:grid;grid-template-columns:1fr 1fr}
+.e91-opts.col{flex-direction:column!important}
+.e91-opts>button,.e91-opts>a,.e91-opts>label{flex:1 1 0;min-width:0;min-height:34px;padding:4px 8px;border-radius:12px;font-size:13px;text-align:center;justify-content:center;white-space:normal;line-height:1.2;box-sizing:border-box}
+.e91-bc .e91-sp{flex:1}
+.e91-bc .e91-step{width:100%}
 /* v1.5 peek: holding the brightness stepper clears the popup around it */
 .e91-peekbox *{transition:opacity .22s ease}
 html.e91-peek[data-peek=dim]:not(#e91z):not(#e91z) .e91-peekbox,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep){background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

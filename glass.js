@@ -1,4 +1,4 @@
-/* E91 Labs glass kit v1.5.2 — see e91-glass.css.
+/* E91 Labs glass kit v1.6 — see e91-glass.css.
    E91Glass.setLevel(v) / E91Glass.level() / E91Glass.LEVELS = glass strength setting.
    E91Glass.apply({ panel:[...], strong:[...], pill:[...], field:[...], primary:[...], drop:[...] })
    adds the classes now and to matching elements that appear later; drop gives the water-drop press. */
@@ -55,7 +55,7 @@
     /* background photo on/off (v1.3): html.e91-nophoto when off, saved as 'e91.photo'; each app's CSS decides what "off" looks like */
     photoOn() { try { return localStorage.getItem('e91.photo') !== 'off' } catch (e) { return true } },
     photo(on) { try { localStorage.setItem('e91.photo', on ? 'on' : 'off') } catch (e) { } document.documentElement.classList.toggle('e91-nophoto', !on) },
-    version: 1.52
+    version: 1.6
   };
   try { const d = localStorage.getItem('e91.dim'); if (d !== null && +d >= 0 && +d <= 4) { document.documentElement.style.setProperty('--e91-d', [-0.3, -0.15, 0, 0, 0][+d]); document.documentElement.style.setProperty('--e91-k', [0, 0, 0, 0.32, 0.58][+d]) } } catch (e) { }
   try { if (localStorage.getItem('e91.photo') === 'off') document.documentElement.classList.add('e91-nophoto') } catch (e) { }
