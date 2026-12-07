@@ -1,4 +1,4 @@
-/* E91 Labs glass kit v1.2 (2026-12-07) — shared by every E91 app. Source of truth: safn repo /kit.
+/* E91 Labs glass kit v1.5.2 (2026-12-07) — shared by every E91 app. Source of truth: safn repo /kit.
    Copy this file and e91-glass.js into an app, set the colour tokens, and map the app's own
    elements with E91Glass.apply({...}) — no markup changes needed.
    Tokens (override on :root or on any container):
@@ -73,11 +73,11 @@ html[data-glass=solid]{--e91-a:.9;--e91-bl:24px}
    Tap or drag: the drop slides to the step and wobbles when it lands; only the chosen name shows, under it. */
 /* v1.5 peek: holding the brightness stepper clears the popup around it */
 .e91-peekbox *{transition:opacity .22s ease}
-html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep){background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox::before,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox::after,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep)::before,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep)::after{opacity:0!important}
+html.e91-peek[data-peek=dim]:not(#e91z):not(#e91z) .e91-peekbox,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep){background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.e91-peek[data-peek=dim]:not(#e91z):not(#e91z) .e91-peekbox::before,html.e91-peek[data-peek=dim]:not(#e91z):not(#e91z) .e91-peekbox::after,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep)::before,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep)::after{opacity:0!important}
 html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox *:not(.e91-peek-keep):not(.e91-peek-keep *):not(:has(.e91-peek-keep)){opacity:.07!important}
 html.e91-peek:not(#e91z):not(#e91z) .e91-peek-keep{border-radius:16px;background:light-dark(rgba(255,255,255,.6),rgba(0,0,0,.42));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.e91-peekscrim{transition:opacity .22s ease}html.e91-peek:not(#e91z):not(#e91z) .e91-peekscrim{opacity:0!important}
+.e91-peekscrim{transition:opacity .22s ease}html.e91-peek[data-peek=dim]:not(#e91z):not(#e91z) .e91-peekscrim{opacity:0!important}
 .e91-step{--e91-x:calc(10% + 80% * var(--e91-p) / 4);position:relative;height:56px;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;outline:none;color:var(--e91-ink)}
 .e91-step::before{content:'';position:absolute;top:18px;left:10%;right:10%;height:2px;border-radius:2px;background:light-dark(rgba(20,30,40,.12),rgba(255,255,255,.14))}
 .e91-step i{position:absolute;top:18px;left:10%;width:calc(var(--e91-x) - 10%);height:2px;border-radius:2px;background:light-dark(rgba(20,30,40,.4),rgba(255,255,255,.45));transition:width .45s cubic-bezier(.3,1.35,.5,1)}
@@ -90,6 +90,8 @@ html.e91-peek:not(#e91z):not(#e91z) .e91-peek-keep{border-radius:16px;background
 .e91-step:focus-visible em{box-shadow:0 0 0 3px var(--e91-acc)}
 .e91-step.drag em,.e91-step.drag i,.e91-step.drag small{transition-duration:.18s}
 @media (prefers-reduced-motion:reduce){.e91-step em,.e91-step i,.e91-step small{transition:none}}
+/* photo brightness stepper is greyed out while the background photo is off (v1.4) */
+html.e91-nophoto .e91-step[data-kind=dim]{opacity:.35;pointer-events:none}
 
 /* ===== fillview.trade glass (2026-12-07): the same clear glass as the E91 apps, over the Fillview aurora-lake photo.
    Lime stays only on the single most important button (header "Open app"); everything else is clear glass. ===== */
