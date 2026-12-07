@@ -1,0 +1,105 @@
+/* E91 Labs glass kit v1.2 (2026-12-07) — shared by every E91 app. Source of truth: safn repo /kit.
+   Copy this file and e91-glass.js into an app, set the colour tokens, and map the app's own
+   elements with E91Glass.apply({...}) — no markup changes needed.
+   Tokens (override on :root or on any container):
+     --e91-acc   accent (selected text, focus)      --e91-ink   text on glass
+     --e91-tint  base tint under the frost          --e91-edge  border colour
+     --e91-blur  frost amount for bars/pills         --e91-blur2 frost for sheets
+   Glass strength (v1.1): E91Glass.setLevel('clearer'|'clear'|'base'|'deep'|'solid') sets html[data-glass];
+     --e91-a (sheet tint alpha) and --e91-bl (sheet frost) follow it. Default 'base' = Safn sheet glass.
+   light-dark() follows the page's color-scheme, so one set works in light and dark themes. */
+:root{
+  --e91-acc:#F2A54A;
+  --e91-ink:light-dark(#1B2328,#F4F1EC);
+  --e91-mute:light-dark(rgba(27,35,40,.62),rgba(244,241,236,.62));
+  --e91-hi:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.17));
+  --e91-lo:light-dark(rgba(255,255,255,.25),rgba(255,255,255,.05));
+  --e91-tint:light-dark(rgba(255,255,255,.35),rgba(12,14,20,.22));
+  --e91-a:.42;--e91-bl:16px;
+  --e91-tint2:light-dark(rgb(246 246 244/var(--e91-a)),rgb(14 16 22/var(--e91-a)));
+  --e91-edge:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.26));
+  --e91-ring:light-dark(rgba(20,30,40,.14),rgba(0,0,0,0));
+  --e91-on:#fff;--e91-r:13px;
+  --e91-blur:10px;--e91-blur2:var(--e91-bl);
+}
+html[data-glass=clearer]{--e91-a:.1;--e91-bl:8px}
+html[data-glass=clear]{--e91-a:.24;--e91-bl:12px}
+html[data-glass=deep]{--e91-a:.62;--e91-bl:20px}
+html[data-glass=solid]{--e91-a:.9;--e91-bl:24px}
+/* panel: bars, floating rows, cards over a picture or 3D */
+.e91-glass{background:linear-gradient(160deg,var(--e91-hi),var(--e91-lo) 45%,color-mix(in srgb,var(--e91-hi) 55%,transparent)),var(--e91-tint)!important;
+  -webkit-backdrop-filter:blur(var(--e91-blur)) saturate(140%);backdrop-filter:blur(var(--e91-blur)) saturate(140%);
+  border:1px solid var(--e91-edge)!important;box-shadow:inset 0 1px 0 var(--e91-edge),0 18px 40px -24px rgba(0,0,0,.55)!important;color:var(--e91-ink)}
+/* strong: sheets and pop-overs that carry a lot of text */
+.e91-glass-strong{background:linear-gradient(160deg,var(--e91-hi),var(--e91-lo) 45%,color-mix(in srgb,var(--e91-hi) 45%,transparent)),var(--e91-tint2)!important;
+  -webkit-backdrop-filter:blur(var(--e91-blur2)) saturate(140%);backdrop-filter:blur(var(--e91-blur2)) saturate(140%);
+  border:1px solid var(--e91-edge)!important;box-shadow:inset 0 1px 0 var(--e91-edge),0 24px 60px -24px rgba(0,0,0,.6)!important;color:var(--e91-ink)}
+/* pill: every button — Safn style. Resting: barely-there glass. Selected: the glass simply gets brighter,
+   like a Safn list row; the text colour never changes and nothing is ever filled with colour */
+.e91-pill{background:light-dark(rgba(255,255,255,.12),rgba(255,255,255,.05))!important;
+  -webkit-backdrop-filter:blur(var(--e91-blur)) saturate(140%);backdrop-filter:blur(var(--e91-blur)) saturate(140%);
+  border:1px solid light-dark(rgba(20,30,40,.09),rgba(255,255,255,.09))!important;border-radius:var(--e91-r)!important;
+  box-shadow:none!important;color:var(--e91-ink)!important;font-weight:500}
+.e91-pill[aria-pressed=true],.e91-pill[aria-checked=true],.e91-pill[aria-selected=true],.e91-pill.on,.e91-pill.act{
+  background:linear-gradient(160deg,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.2)),light-dark(rgba(255,255,255,.8),rgba(255,255,255,.11)))!important;
+  border-color:light-dark(rgba(20,30,40,.1),rgba(255,255,255,.24))!important;box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.28))!important;color:var(--e91-ink)!important}
+/* primary: the main action — the brightest glass on the screen, same text colour */
+.e91-pill.e91-primary{background:linear-gradient(160deg,light-dark(rgba(255,255,255,.98),rgba(255,255,255,.24)),light-dark(rgba(255,255,255,.85),rgba(255,255,255,.13)))!important;
+  border-color:light-dark(rgba(20,30,40,.12),rgba(255,255,255,.3))!important;color:var(--e91-ink)!important;font-weight:600;
+  box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.32)),0 10px 26px -14px rgba(0,0,0,.6)!important}
+/* pressing never fills a button with colour: the water drop is the only feedback */
+.e91-pill:hover,.e91-pill:active,.e91-pill:focus{background-color:transparent}
+.e91-pill:disabled{opacity:.5}
+.e91-pill.e91-tall{border-radius:22px!important}
+.e91-pill[aria-pressed=true] *,.e91-pill[aria-checked=true] *,.e91-pill[aria-selected=true] *,.e91-pill.on *,.e91-pill.act *{opacity:1}
+.e91-pill.e91-primary *,.e91-pill[aria-pressed=true] *,.e91-pill[aria-checked=true] *,.e91-pill[aria-selected=true] *{color:inherit!important}
+.e91-pill.e91-primary svg{stroke:currentColor}
+.e91-pill.danger,.e91-pill.bad{color:light-dark(#B4533E,#FF8A7A)!important}
+/* field: search boxes and text inputs */
+.e91-field{background:linear-gradient(160deg,var(--e91-hi),var(--e91-lo) 50%),var(--e91-tint)!important;border:1px solid var(--e91-edge)!important;border-radius:14px!important;
+  box-shadow:inset 0 1px 0 var(--e91-edge),0 0 0 .5px var(--e91-ring)!important;color:var(--e91-ink)!important;
+  -webkit-backdrop-filter:blur(var(--e91-blur)) saturate(140%);backdrop-filter:blur(var(--e91-blur)) saturate(140%)}
+/* water drop under the finger (added by e91-glass.js) */
+.e91-dropable{position:relative;overflow:hidden;isolation:isolate}
+.e91-drop{position:absolute;z-index:-1;pointer-events:none;width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.14) 45%,rgba(255,255,255,0) 70%);transform:scale(.2);opacity:0}
+.e91-drop.hold{animation:e91DropIn .35s cubic-bezier(.2,.9,.25,1) forwards}
+.e91-drop.out{animation:e91DropOut .55s ease forwards}
+@keyframes e91DropIn{to{transform:scale(1);opacity:1}}
+@keyframes e91DropOut{from{transform:scale(1);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.e91-drop{display:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.e91-glass,.e91-pill{background:var(--e91-tint2)!important}}
+/* glass strength stepper (v1.2): a thin line with five small dots and one glass water drop.
+   Tap or drag: the drop slides to the step and wobbles when it lands; only the chosen name shows, under it. */
+.e91-step{--e91-x:calc(10% + 80% * var(--e91-p) / 4);position:relative;height:56px;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;outline:none;color:var(--e91-ink)}
+.e91-step::before{content:'';position:absolute;top:18px;left:10%;right:10%;height:2px;border-radius:2px;background:light-dark(rgba(20,30,40,.12),rgba(255,255,255,.14))}
+.e91-step i{position:absolute;top:18px;left:10%;width:calc(var(--e91-x) - 10%);height:2px;border-radius:2px;background:light-dark(rgba(20,30,40,.4),rgba(255,255,255,.45));transition:width .45s cubic-bezier(.3,1.35,.5,1)}
+.e91-step s{position:absolute;top:19px;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:light-dark(rgba(20,30,40,.22),rgba(255,255,255,.26))}
+.e91-step em{position:absolute;top:19px;left:var(--e91-x);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;transition:left .45s cubic-bezier(.3,1.35,.5,1);
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 3px,rgba(255,255,255,0) 6px),linear-gradient(160deg,light-dark(rgba(255,255,255,.9),rgba(255,255,255,.32)),light-dark(rgba(255,255,255,.55),rgba(255,255,255,.1)));
+  -webkit-backdrop-filter:blur(6px) saturate(150%);backdrop-filter:blur(6px) saturate(150%);
+  border:1px solid light-dark(rgba(20,30,40,.3),rgba(255,255,255,.45));box-shadow:inset 0 -3px 6px light-dark(rgba(20,30,40,.12),rgba(0,0,0,.25)),0 6px 14px -5px light-dark(rgba(20,30,40,.45),rgba(0,0,0,.5))}
+.e91-step small{position:absolute;top:38px;left:var(--e91-x);transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;transition:left .45s cubic-bezier(.3,1.35,.5,1)}
+.e91-step:focus-visible em{box-shadow:0 0 0 3px var(--e91-acc)}
+.e91-step.drag em,.e91-step.drag i,.e91-step.drag small{transition-duration:.18s}
+@media (prefers-reduced-motion:reduce){.e91-step em,.e91-step i,.e91-step small{transition:none}}
+
+/* ===== fillview.trade glass (2026-12-07): the same clear glass as the E91 apps, over the Fillview aurora-lake photo.
+   Lime stays only on the single most important button (header "Open app"); everything else is clear glass. ===== */
+:root{--card:rgba(255,255,255,.06);--chip:rgba(255,255,255,.08);--line:rgba(255,255,255,.12);--mute:rgba(255,255,255,.66)}
+html{background:#000}body{background:transparent!important;-webkit-tap-highlight-color:transparent}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 40%,rgba(0,0,0,.75)),url(bg-t.webp) center/cover}
+@media(min-width:720px){body::before{background-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 40%,rgba(0,0,0,.75)),url(bg-w.webp)}}
+h1,h2,h2.sec,.hero h1{font-family:'Noto Serif KR',serif!important;font-weight:600!important;letter-spacing:-.02em}
+header{top:10px!important;margin:10px!important;border-radius:22px;border:1px solid rgba(255,255,255,.24)!important;background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09)),rgba(10,12,16,.32)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 40px -24px rgba(0,0,0,.6)}
+header .nav{padding:0 6px 0 4px}
+header.open .nav nav{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)),rgba(10,12,16,.42)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.2)!important;border-radius:18px;margin-top:6px;padding:6px 16px}
+.card,.pill3,.plan,.xcard,.how,.region,.tv,.facts,.shot,.exn,.venues span,.xcode,.ok,form.cf input,form.cf select,form.cf textarea{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)),rgba(10,12,16,.42)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.card,.pill3,.plan,.xcard,.how,.region,.tv,.facts{border-radius:22px!important}.shot{border-radius:18px!important}.plan.pro{border-color:rgba(255,255,255,.34)!important}
+.btn{background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.12))!important;color:#fff!important;border:1px solid rgba(255,255,255,.34)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 26px -14px rgba(0,0,0,.6);font-weight:600!important}
+.btn.ghost{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none}
+header .btn:not(.ghost){background:var(--acc)!important;color:var(--accink)!important;border-color:var(--acc)!important}
+.tabs button,.copy,.lang,#lang,.menu{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;color:var(--ink)!important;border-radius:12px!important}
+.tabs button.on{background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.1))!important;border-color:rgba(255,255,255,.32)!important;color:#fff!important}
+.num,.tvmark{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)}
+details{border-bottom-color:var(--line)}footer{border-top-color:var(--line)!important}

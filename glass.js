@@ -1,0 +1,66 @@
+/* E91 Labs glass kit v1.2 — see e91-glass.css.
+   E91Glass.setLevel(v) / E91Glass.level() / E91Glass.LEVELS = glass strength setting.
+   E91Glass.apply({ panel:[...], strong:[...], pill:[...], field:[...], primary:[...], drop:[...] })
+   adds the classes now and to matching elements that appear later; drop gives the water-drop press. */
+(function(){
+  if (window.E91Glass) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const map = { panel: 'e91-glass', strong: 'e91-glass-strong', pill: 'e91-pill', field: 'e91-field', primary: 'e91-primary' };
+  let cfg = { panel: [], strong: [], pill: [], field: [], primary: [], drop: [] };
+  const tag = root => {
+    for (const k in map) cfg[k].forEach(sel => { try { root.querySelectorAll(sel).forEach(el => el.classList.add(map[k])); if (root.matches && root.matches(sel)) root.classList.add(map[k]) } catch (e) { } });
+    // card-like buttons (tall or multi-line) get a rounded rectangle, not a capsule
+    document.querySelectorAll('.e91-pill').forEach(el => { const h = el.offsetHeight; if (h) el.classList.toggle('e91-tall', h > 54) });
+  };
+  let queued = false;
+  const mo = new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; mo.disconnect(); tag(document); watch() }) });
+  const watch = () => mo.observe(document.body, { childList: true, subtree: true });
+  let held = null;
+  document.addEventListener('pointerdown', e => {
+    if (reduce.matches || !cfg.drop.length) return;
+    const el = e.target.closest && e.target.closest(cfg.drop.join(',')); if (!el) return;
+    el.classList.add('e91-dropable');
+    const r = el.getBoundingClientRect(), d = Math.min(240, Math.max(56, Math.max(r.width, r.height) * 0.9));
+    const s = document.createElement('span'); s.className = 'e91-drop hold';
+    s.style.cssText = `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;--d:${d}px`; el.appendChild(s);
+    const k = r.width * r.height > 60000 ? 0.012 : 0.03;
+    try { el.animate([{ transform: 'scale(1,1)' }, { transform: `scale(${1 + k},${1 - k})` }], { duration: 170, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'forwards' }) } catch (_) { }
+    held = { el, s, k };
+  }, { passive: true, capture: true });
+  const release = () => {
+    if (!held) return; const { el, s, k } = held; held = null;
+    s.classList.replace('hold', 'out'); setTimeout(() => s.remove(), 600);
+    try { el.animate([{ transform: `scale(${1 + k},${1 - k})` }, { transform: `scale(${1 - k * .6},${1 + k * .6})` }, { transform: `scale(${1 + k * .25},${1 - k * .25})` }, { transform: 'scale(1,1)' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }).finished.then(a => a.cancel()).catch(() => { }) } catch (_) { }
+  };
+  addEventListener('pointerup', release, { passive: true }); addEventListener('pointercancel', release, { passive: true });
+  window.E91Glass = {
+    apply(c) { for (const k in cfg) cfg[k] = cfg[k].concat(c[k] || []); const go = () => { tag(document); mo.disconnect(); watch() }; if (document.body) go(); else addEventListener('DOMContentLoaded', go) },
+    /* glass strength: 5 steps, saved per app (key defaults to 'e91.glass') */
+    LEVELS: [['clearer', '더 맑게', 'Clearer'], ['clear', '맑게', 'Clear'], ['base', '기본', 'Default'], ['deep', '진하게', 'Frosted'], ['solid', '불투명', 'Solid']],
+    key: 'e91.glass',
+    level() { try { return localStorage.getItem(this.key) || 'base' } catch (e) { return 'base' } },
+    setLevel(v) { const r = document.documentElement; if (!this.LEVELS.some(l => l[0] === v)) v = 'base'; if (v === 'base') delete r.dataset.glass; else r.dataset.glass = v; try { localStorage.setItem(this.key, v) } catch (e) { } },
+    /* stepper: E91Glass.stepper('ko'|'en') gives the markup; tap/drag/arrow keys set the level and fire
+       document event 'e91glass' {detail:{level}} so the app can save it in its own settings too */
+    stepper(lang) { const cur = this.LEVELS.findIndex(l => l[0] === this.level()); const i = cur < 0 ? 2 : cur, n = l => l[lang === 'en' ? 2 : 1];
+      return `<div class="e91-step" role="slider" tabindex="0" aria-label="${lang === 'en' ? 'Glass' : '유리 투명도'}" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${i}" aria-valuetext="${n(this.LEVELS[i])}" data-names="${this.LEVELS.map(n).join('|')}" style="--e91-p:${i}"><i></i>${[0, 1, 2, 3, 4].map(k => `<s style="left:${10 + 20 * k}%"></s>`).join('')}<em></em><small>${n(this.LEVELS[i])}</small></div>` },
+    version: 1.2
+  };
+  const stepSet = (el, i) => { const L = window.E91Glass.LEVELS; i = Math.max(0, Math.min(4, i)); if (+el.getAttribute('aria-valuenow') === i) return;
+    const from = +el.getAttribute('aria-valuenow'), name = el.dataset.names.split('|')[i];
+    el.style.setProperty('--e91-p', i); el.setAttribute('aria-valuenow', i); el.setAttribute('aria-valuetext', name); el.querySelector('small').textContent = name;
+    const d = el.querySelector('em'), dir = i > from ? 1 : -1;
+    if (d && !reduce.matches) try { d.animate([{ transform: 'scale(1,1)' }, { transform: `scale(1.32,.76) translateX(${dir * 2}px)`, offset: .3 }, { transform: 'scale(.86,1.16)', offset: .55 }, { transform: 'scale(1.07,.95)', offset: .78 }, { transform: 'scale(1,1)' }], { duration: 620, easing: 'ease-out' }) } catch (_) { }
+    window.E91Glass.setLevel(L[i][0]); document.dispatchEvent(new CustomEvent('e91glass', { detail: { level: L[i][0] } })) };
+  const stepAt = (el, x) => { const r = el.getBoundingClientRect(); return Math.round(((x - r.left) / r.width) * 5 - .5) };
+  let drag = null;
+  document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('.e91-step'); if (!el) return; drag = el; el.classList.add('drag'); stepSet(el, stepAt(el, e.clientX)); try { el.setPointerCapture(e.pointerId) } catch (_) { } e.stopPropagation() }, true);
+  document.addEventListener('pointermove', e => { if (drag) stepSet(drag, stepAt(drag, e.clientX)) }, true);
+  const endDrag = () => { if (drag) drag.classList.remove('drag'); drag = null }; addEventListener('pointerup', endDrag, true); addEventListener('pointercancel', endDrag, true);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.e91-step')) e.stopPropagation() }, true);
+  document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('.e91-step'); if (!el) return; const i = +el.getAttribute('aria-valuenow');
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { stepSet(el, i + 1); e.preventDefault() } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { stepSet(el, i - 1); e.preventDefault() } });
+  try { const v = localStorage.getItem('e91.glass'); if (v && v !== 'base') document.documentElement.dataset.glass = v } catch (e) { }
+})();
+
+E91Glass.apply({drop:['.btn','.tabs button','.copy','.lang','#lang','.menu']});
