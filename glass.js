@@ -53,10 +53,17 @@
     if (d && !reduce.matches) try { d.animate([{ transform: 'scale(1,1)' }, { transform: `scale(1.32,.76) translateX(${dir * 2}px)`, offset: .3 }, { transform: 'scale(.86,1.16)', offset: .55 }, { transform: 'scale(1.07,.95)', offset: .78 }, { transform: 'scale(1,1)' }], { duration: 620, easing: 'ease-out' }) } catch (_) { }
     window.E91Glass.setLevel(L[i][0]); document.dispatchEvent(new CustomEvent('e91glass', { detail: { level: L[i][0] } })) };
   const stepAt = (el, x) => { const r = el.getBoundingClientRect(); return Math.round(((x - r.left) / r.width) * 5 - .5) };
+  /* v1.5 peek: while the brightness stepper is held, the popup around it goes almost clear so the photo behind shows */
+  const peekOn = el => { let b = el.parentElement; while (b && b !== document.body && getComputedStyle(b).position !== 'fixed') b = b.parentElement; if (!b || b === document.body) { b = el; while (b.parentElement && b.parentElement !== document.body) b = b.parentElement; if (b === el) return }
+    const h = document.documentElement; clearTimeout(h._e91pk); b.classList.add('e91-peekbox'); el.classList.add('e91-peek-keep');
+    for (const [x, y] of [[3, 3], [innerWidth - 3, innerHeight - 3]]) for (const s of document.elementsFromPoint(x, y)) { if (s === b || s.contains(b) || b.contains(s)) continue; if (!s.childElementCount && getComputedStyle(s).position === 'fixed' && s.offsetWidth >= innerWidth * .9 && s.offsetHeight >= innerHeight * .9) s.classList.add('e91-peekscrim') }
+    h.classList.add('e91-peek') };
+  const peekOff = () => { const h = document.documentElement; if (!h.classList.contains('e91-peek')) return; h.classList.remove('e91-peek');
+    h._e91pk = setTimeout(() => document.querySelectorAll('.e91-peekbox,.e91-peek-keep,.e91-peekscrim').forEach(x => x.classList.remove('e91-peekbox', 'e91-peek-keep', 'e91-peekscrim')), 320) };
   let drag = null;
-  document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('.e91-step'); if (!el) return; drag = el; el.classList.add('drag'); stepSet(el, stepAt(el, e.clientX)); try { el.setPointerCapture(e.pointerId) } catch (_) { } e.stopPropagation() }, true);
+  document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('.e91-step'); if (!el) return; drag = el; el.classList.add('drag'); if (el.dataset.kind === 'dim') peekOn(el); stepSet(el, stepAt(el, e.clientX)); try { el.setPointerCapture(e.pointerId) } catch (_) { } e.stopPropagation() }, true);
   document.addEventListener('pointermove', e => { if (drag) stepSet(drag, stepAt(drag, e.clientX)) }, true);
-  const endDrag = () => { if (drag) drag.classList.remove('drag'); drag = null }; addEventListener('pointerup', endDrag, true); addEventListener('pointercancel', endDrag, true);
+  const endDrag = () => { if (drag) drag.classList.remove('drag'); drag = null; peekOff() }; addEventListener('pointerup', endDrag, true); addEventListener('pointercancel', endDrag, true);
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.e91-step')) e.stopPropagation() }, true);
   document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('.e91-step'); if (!el) return; const i = +el.getAttribute('aria-valuenow');
     if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { stepSet(el, i + 1); e.preventDefault() } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { stepSet(el, i - 1); e.preventDefault() } });
