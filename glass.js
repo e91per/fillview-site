@@ -1,4 +1,4 @@
-/* E91 Labs glass kit v1.6 — see e91-glass.css.
+/* E91 Labs glass kit v1.6.1 — see e91-glass.css.
    E91Glass.setLevel(v) / E91Glass.level() / E91Glass.LEVELS = glass strength setting.
    E91Glass.apply({ panel:[...], strong:[...], pill:[...], field:[...], primary:[...], drop:[...] })
    adds the classes now and to matching elements that appear later; drop gives the water-drop press. */
@@ -55,7 +55,7 @@
     /* background photo on/off (v1.3): html.e91-nophoto when off, saved as 'e91.photo'; each app's CSS decides what "off" looks like */
     photoOn() { try { return localStorage.getItem('e91.photo') !== 'off' } catch (e) { return true } },
     photo(on) { try { localStorage.setItem('e91.photo', on ? 'on' : 'off') } catch (e) { } document.documentElement.classList.toggle('e91-nophoto', !on) },
-    version: 1.6
+    version: 1.61
   };
   try { const d = localStorage.getItem('e91.dim'); if (d !== null && +d >= 0 && +d <= 4) { document.documentElement.style.setProperty('--e91-d', [-0.3, -0.15, 0, 0, 0][+d]); document.documentElement.style.setProperty('--e91-k', [0, 0, 0, 0.32, 0.58][+d]) } } catch (e) { }
   try { if (localStorage.getItem('e91.photo') === 'off') document.documentElement.classList.add('e91-nophoto') } catch (e) { }
@@ -75,6 +75,16 @@
     h.dataset.peek = el.dataset.kind || 'glass'; h.classList.add('e91-peek') };
   const peekOff = () => { const h = document.documentElement; if (!h.classList.contains('e91-peek')) return; h.classList.remove('e91-peek');
     h._e91pk = setTimeout(() => document.querySelectorAll('.e91-peekbox,.e91-peek-keep,.e91-peekscrim').forEach(x => x.classList.remove('e91-peekbox', 'e91-peek-keep', 'e91-peekscrim')), 320) };
+  /* v1.6.1 no long-press link menu: on touch screens, holding a link, button or picture no longer opens the browser's menu
+     (copy link · download · open in Chrome). Text fields and anything marked .e91-ctx keep it; mouse right-click is untouched. */
+  let lastPtr = '';
+  addEventListener('pointerdown', e => { lastPtr = e.pointerType }, true);
+  addEventListener('contextmenu', e => {
+    const t = e.target; if (!(t instanceof Element)) return;
+    const touch = lastPtr === 'touch' || lastPtr === 'pen' || e.pointerType === 'touch' || (!lastPtr && matchMedia('(pointer:coarse)').matches);
+    if (!touch || t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"],.e91-ctx')) return;
+    e.preventDefault()
+  }, true);
   let drag = null, peekT = 0; // peek waits 160ms so a quick tap does not flash the window
   document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('.e91-step'); if (!el) return; drag = el; el.classList.add('drag'); clearTimeout(peekT); peekT = setTimeout(() => { if (drag === el) peekOn(el) }, 160); stepSet(el, stepAt(el, e.clientX)); try { el.setPointerCapture(e.pointerId) } catch (_) { } e.stopPropagation() }, true);
   document.addEventListener('pointermove', e => { if (drag) stepSet(drag, stepAt(drag, e.clientX)) }, true);

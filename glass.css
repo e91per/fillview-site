@@ -1,4 +1,4 @@
-/* E91 Labs glass kit v1.6 (2026-12-07) — shared by every E91 app. Source of truth: safn repo /kit.
+/* E91 Labs glass kit v1.6.1 (2026-12-08) — shared by every E91 app. Source of truth: safn repo /kit.
    Copy this file and e91-glass.js into an app, set the colour tokens, and map the app's own
    elements with E91Glass.apply({...}) — no markup changes needed.
    Tokens (override on :root or on any container):
@@ -88,6 +88,9 @@ html[data-glass=solid]{--e91-a:.9;--e91-bl:24px}
 .e91-opts>button,.e91-opts>a,.e91-opts>label{flex:1 1 0;min-width:0;min-height:34px;padding:4px 8px;border-radius:12px;font-size:13px;text-align:center;justify-content:center;white-space:normal;line-height:1.2;box-sizing:border-box}
 .e91-bc .e91-sp{flex:1}
 .e91-bc .e91-step{width:100%}
+/* v1.6.1 no long-press link/picture menu on iPhone (Android is handled in e91-glass.js) */
+a,img,button{-webkit-touch-callout:none}
+.e91-ctx,.e91-ctx *{-webkit-touch-callout:default}
 /* v1.5 peek: holding the brightness stepper clears the popup around it */
 .e91-peekbox *{transition:opacity .22s ease}
 html.e91-peek[data-peek=dim]:not(#e91z):not(#e91z) .e91-peekbox,html.e91-peek:not(#e91z):not(#e91z) .e91-peekbox :has(.e91-peek-keep){background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
