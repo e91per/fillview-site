@@ -188,7 +188,7 @@ var b=document.getElementById('langBtn');function setL(l){LANG=l;document.docume
   document.querySelectorAll('[data-t]').forEach(function(n){var p=n.dataset.t.split('|');n.textContent=l==='ko'?p[1]:p[0]});document.title=L('프롭 챌린지 비교 — Fillview','Prop firm challenges compared — Fillview');if(D)render()}
 var c=null;try{c=localStorage.getItem('fvLang')}catch(_){}c=c?(c==='ko'?'ko':'en'):(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(z==='Asia/Seoul'||String(navigator.language||'').toLowerCase().indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();
 b.onclick=function(){setL(LANG==='ko'?'en':'ko')};setL(c);
-fetch('prop-firms.json?v=20261214c').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했어요. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
+fetch('prop-firms.json?v=20261214d').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했어요. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
 })();
 </script>
 <script src="glass.js?v=bfc1a035" defer></script>
