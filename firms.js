@@ -16,7 +16,7 @@ var css='.fvf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(25
 '.fvf-c{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:16px;background:rgba(16,17,20,.82);border:1px solid rgba(255,255,255,.08);min-width:0}.fvf-c:hover{border-color:rgba(196,248,42,.35)}'+
 '.fvf-tile{position:relative;overflow:hidden;flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:.82rem;color:#fff;background:hsl(var(--h) 35% 22%);border:1px solid hsl(var(--h) 40% 34%)}'+
 '.fvf-tile img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:7px;object-fit:contain;background:#fff;opacity:0}.fvf-tile img.ok{opacity:1}'+
-'.fvf-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fvf-m b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fvf-m span{font-size:.72rem;color:#8E8E8E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.fvr-c{font-style:normal;color:#F5C451}.fvf-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fvf-m b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fvf-m span{font-size:.72rem;color:#8E8E8E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
 '.fvf-r{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.fvf-r b{font-size:.88rem}.fvf-r i{font-style:normal;font-size:.66rem;color:#8E8E8E}'+
 '.fvf-bd{display:inline-block;font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(196,248,42,.14);color:#C4F82A}.fvf-bd.w{background:rgba(217,71,95,.16);color:#F28A9C}.fvf-bd.n{background:rgba(255,255,255,.08);color:#BDBDBD}'+
 '.fvf-tb{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.fvf-tb button{all:unset;cursor:pointer;font-size:.78rem;padding:6px 11px;border-radius:10px;background:rgba(255,255,255,.06);color:#ccc}.fvf-tb button.on{background:#C4F82A;color:#000;font-weight:700}'+
@@ -46,7 +46,7 @@ function build(){var by={},out=[];
  out.sort(function(a,b){return (b.tr-a.tr)||a.f.localeCompare(b.f)});return out}
 var FILTER='all';
 function card(o){var c=o.c,ks=(c.k||[]).map(function(k){return KN[k]?L(KN[k][0],KN[k][1]):k}).join(' · ');
- return '<button class="fvf-c" data-fvf="'+o.id+'">'+tile(o.f)+'<span class="fvf-m"><b>'+E(o.f)+'</b><span>'+E(ks)+' · '+(c.lite?L('전체 상품 확인 중','Full list pending'):L(o.cnt+'개 상품',o.cnt+' plans'))+'</span></span><span class="fvf-r">'+
+ return '<button class="fvf-c" data-fvf="'+o.id+'">'+tile(o.f)+'<span class="fvf-m"><b>'+E(o.f)+'</b><span>'+(RVS[o.id]&&RVS[o.id].n?'<em class="fvr-c">★ '+RVS[o.id].avg+' ('+RVS[o.id].n+')</em> · ':'')+E(ks)+' · '+(c.lite?L('전체 상품 확인 중','Full list pending'):L(o.cnt+'개 상품',o.cnt+' plans'))+'</span></span><span class="fvf-r">'+
  (c.warn?'<span class="fvf-bd w">⚠ '+L('경고','Warning')+'</span>':c.deal?'<span class="fvf-bd">−'+c.deal.pct+'%</span>':o.tr?'<span class="fvf-bd n">'+L('신뢰 ','Trust ')+o.tr+'</span>':'')+
  '<b>'+(o.min!=null?L((c.cur==='eur'?'≈':'')+fm(o.min,c.cur==='eur')+'부터','from '+(c.cur==='eur'?'≈':'')+fm(o.min,c.cur==='eur')):'–')+'</b></span></button>'}
 function list(el){var all=build(),fl=all.filter(function(o){return FILTER==='all'||(o.c.k||[]).indexOf(FILTER)>=0});
@@ -64,9 +64,10 @@ function sheetHtml(o){var c=o.c,g=c.groups[Math.min(TAB,c.groups.length-1)],eurG
   '<table class="fvf-t"><tr><th>'+L('계좌','Account')+'</th><th>'+L('가격','Price')+'</th>'+(hasA?'<th>'+L('활성화','Activation')+'</th>':'')+(hasR?'<th>'+L('재도전','Reset')+'</th>':'')+'</tr>'+
   it.rows.map(function(r){var v=usd(r[2],eu),lo=r[5]!=null?usd(r[5],eu):null;return '<tr><td>'+E(sz(r[1],r[0]))+'</td><td><b>'+(v==null?L('확인 중','Checking'):(eu?'≈':'')+(lo!=null?fm(lo,eu)+'–':'')+fm(v,eu))+'</b>'+(eu&&v!=null?'<em>€'+r[2]+'</em>':'')+'</td>'+(hasA?'<td>'+(r[3]?fm(r[3]):'–')+'</td>':'')+(hasR?'<td>'+(r[4]?fm(r[4]):'–')+'</td>':'')+'</tr>'}).join('')+'</table>'+
   (it.pid?'<button class="fvf-rl" data-fvr="'+E(it.pid)+'">'+L('규칙 전부 보기 →','See all rules →')+'</button>':'')+'</div>'});
+ h+=rvBlock(o);
  h+='<div class="fvf-src">'+L('출처: ','Source: ')+(c.src||[]).map(function(s){return /^https?:/.test(s)?'<a href="'+E(s)+'" target="_blank" rel="noopener">'+E(s.replace(/^https?:\/\//,'').split('/')[0])+'</a>':E(s)}).join(' · ')+' · '+L('정가, 확인일 ','List prices, checked ')+CAT.chk+'</div>';
  return h}
-function openF(id,push,tab){var o=build().filter(function(x){return x.id===id})[0];if(!o)return;OPEN=id;TAB=tab||0;var s=document.getElementById('fvfSheet');
+function openF(id,push,tab){var o=build().filter(function(x){return x.id===id})[0];if(!o)return;OPEN=id;TAB=tab||0;RVMODE=null;rvFirm(id);var s=document.getElementById('fvfSheet');
  if(!s){s=document.createElement('div');s.id='fvfSheet';s.innerHTML='<div class="bk" data-fvx></div><div class="fvf-pn" role="dialog" aria-modal="true"></div>';document.body.appendChild(s)}
  s.querySelector('.fvf-pn').innerHTML=sheetHtml(o);s.classList.add('on');document.documentElement.style.overflow='hidden';
  if(push!==false){try{history.pushState({fvf:id},'','#firm='+id)}catch(e){}}}
@@ -106,6 +107,58 @@ css+='.fvq{margin:0 0 12px}.fvq-in{display:flex;align-items:center;gap:9px;heigh
 '.fvq-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 8px}.fvq-chips span{font-size:.74rem;padding:4px 9px;border-radius:8px;background:rgba(196,248,42,.12);color:#C4F82A;font-weight:700}.fvq-chips em{font-style:normal;margin-left:auto;font-size:.74rem;color:#8E8E8E}'+
 '.fvq-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.fvq-r{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;background:rgba(16,17,20,.82);border:1px solid rgba(255,255,255,.08);min-width:0}.fvq-r:hover{border-color:rgba(196,248,42,.35)}';
 
+/* ---------- 로그인·좋아요·구매 인증·리뷰 (2026-12-15) ---------- */
+var API='https://api.fillview.trade',ME=null,MINE=null,RVS={},RVF={},GCFG=null,RVMODE=null,STAR=0;
+function api(p,o){o=o||{};o.credentials='include';if(o.body&&typeof o.body!=='string'){o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(o.body)}return fetch(API+p,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j._st=r.status;return j})})}
+function stars(n,sz){var s='';for(var i=1;i<=5;i++)s+='<span style="color:'+(i<=Math.round(n)?'#F5C451':'#3a3a3a')+'">★</span>';return '<span class="fvr-st" style="font-size:'+(sz||'.8rem')+'" aria-label="'+n+'/5">'+s+'</span>'}
+function rvLoad(){api('/rv/sum').then(function(j){if(j&&j.firms){RVS=j.firms;redraw()}}).catch(function(){});
+ api('/auth/cfg').then(function(j){GCFG=j}).catch(function(){});
+ api('/me').then(function(j){if(j&&j.user){ME=j.user;return api('/rv/mine').then(function(m){MINE=m;redraw()})}}).catch(function(){})}
+function rvFirm(id){api('/rv/firm?f='+id).then(function(j){if(j&&j.items){RVF[id]=j;if(OPEN===id)redraw()}}).catch(function(){})}
+function proofOf(id){return MINE&&MINE.proofs?MINE.proofs.filter(function(p){return p.firm===id})[0]:null}
+function myRv(id){return MINE&&MINE.reviews?MINE.reviews.filter(function(p){return p.firm===id})[0]:null}
+function rvBlock(o){var id=o.id,d=RVF[id],pr=proofOf(id),mine=myRv(id),liked=MINE&&MINE.likes&&MINE.likes.indexOf(id)>=0,sm=RVS[id]||{};
+ var h='<div class="fvr"><div class="fvr-hd"><h4>'+L('리뷰','Reviews')+'</h4>'+(sm.n?stars(sm.avg)+' <b>'+sm.avg+'</b><i>('+sm.n+')</i>':'')+'<button class="fvr-like'+(liked?' on':'')+'" data-fvlike="'+id+'" aria-pressed="'+(liked?'true':'false')+'">♥ '+(sm.likes||0)+'</button></div>';
+ if(RVMODE==='login')h+=loginHtml();
+ else if(RVMODE==='proof')h+=proofHtml(o);
+ else if(RVMODE==='write')h+=writeHtml(mine);
+ else{var btn;if(!ME)btn='<button class="fvr-btn" data-fvrm="login">'+L('로그인하고 리뷰 쓰기','Log in to review')+'</button>';
+  else if(!pr||pr.st==='no')btn='<button class="fvr-btn" data-fvrm="proof">'+(pr?L('구매 인증 다시 하기','Verify purchase again'):L('구매 인증하고 리뷰 쓰기','Verify purchase to review'))+'</button>'+(pr?'<span class="fvr-sub">'+L('지난 인증이 거절되었습니다','Last proof was rejected')+'</span>':'');
+  else if(pr.st==='new')btn='<span class="fvr-sub">'+L('구매 인증을 확인하고 있습니다','Checking your proof of purchase')+'</span>';
+  else btn='<button class="fvr-btn" data-fvrm="write">'+(mine?L('내 리뷰 고치기','Edit my review'):L('리뷰 쓰기','Write a review'))+'</button>';
+  h+='<div class="fvr-act">'+btn+'</div>'}
+ if(!d)h+='<p class="fvf-note">'+L('불러오는 중…','Loading…')+'</p>';
+ else if(!d.items.length)h+='<p class="fvf-note">'+L('아직 리뷰가 없습니다.','No reviews yet.')+'</p>';
+ else h+=d.items.map(function(x){return '<div class="fvr-it"><div class="fvr-ih">'+stars(x.rating)+'<b>'+E(x.name)+'</b><span class="fvr-ok">✓ '+L('구매 인증','Verified')+(x.plan?' · '+E(x.plan):'')+'</span><i>'+new Date(x.at).toISOString().slice(0,10)+'</i></div><p>'+E(x.body)+'</p>'+(ME?'<button class="fvr-rep" data-fvrep="'+x.id+'">'+L('신고','Report')+'</button>':'')+'</div>'}).join('');
+ return h+'</div>'}
+function loginHtml(){var ret=location.href.split('#')[0].replace(/[?&]login=1/,'')+(OPEN?'#firm='+OPEN:'');
+ return '<div class="fvr-box"><b>'+L('로그인','Log in')+'</b>'+(GCFG&&GCFG.google?'<a class="fvr-g" href="'+API+'/auth/google/start?ret='+encodeURIComponent(ret)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.1 7.1l3.6 2.8C6.6 7.3 9.1 5.4 12 5.4z"/></svg>'+L('구글로 계속하기','Continue with Google')+'</a>':'<span class="fvr-sub">'+L('구글 로그인은 준비 중입니다.','Google login is coming soon.')+'</span>')+
+ '<a class="fvr-t" href="https://app.fillview.trade/" target="_blank" rel="noopener">'+L('텔레그램으로 로그인 (앱에서)','Log in with Telegram (in the app)')+'</a><span class="fvr-sub">'+L('앱에서 로그인하면 이 사이트도 로그인됩니다.','Logging in on the app logs you in here too.')+'</span><button class="fvr-x" data-fvrm="">'+L('닫기','Close')+'</button></div>'}
+function proofHtml(o){var opts=[];o.c.groups.forEach(function(g){g.items.forEach(function(it){opts.push(g.g.indexOf(it.p)>=0?g.g:g.g+' · '+it.p)})});
+ return '<div class="fvr-box"><b>'+L('구매 인증','Verify purchase')+'</b><label class="fvr-l">'+L('산 상품','Plan')+'<select id="fvrPlan">'+opts.map(function(n){return '<option>'+E(n)+'</option>'}).join('')+'</select></label>'+
+ '<label class="fvr-l">'+L('영수증·대시보드 사진','Receipt or dashboard screenshot')+'<input id="fvrImg" type="file" accept="image/*"></label><span class="fvr-sub">'+L('운영자만 보고, 확인 뒤 사진은 지웁니다.','Only the operator sees it; it is deleted after review.')+'</span><div class="fvr-row"><button class="fvr-btn" data-fvrsend="'+o.id+'">'+L('보내기','Send')+'</button><button class="fvr-x" data-fvrm="">'+L('취소','Cancel')+'</button></div><span class="fvr-msg" id="fvrMsg" role="status"></span></div>'}
+function writeHtml(mine){var v=STAR||(mine?mine.rating:0);
+ return '<div class="fvr-box"><b>'+L('리뷰 쓰기','Write a review')+'</b><div class="fvr-pick" role="radiogroup" aria-label="'+L('별점','Rating')+'">'+[1,2,3,4,5].map(function(i){return '<button role="radio" aria-label="'+i+'" aria-checked="'+(i===v?'true':'false')+'" data-fvstar="'+i+'" class="'+(i<=v?'on':'')+'">★</button>'}).join('')+'</div><textarea id="fvrBody" rows="4" maxlength="1500" aria-label="'+L('리뷰 내용','Review')+'" placeholder="'+L('출금, 규칙, 지원은 어땠나요?','How were payouts, rules and support?')+'">'+E(mine?mine.body:'')+'</textarea><div class="fvr-row"><button class="fvr-btn" data-fvrpost="'+OPEN+'">'+L('저장','Save')+'</button><button class="fvr-x" data-fvrm="">'+L('취소','Cancel')+'</button></div><span class="fvr-msg" id="fvrMsg" role="status"></span></div>'}
+function shrink(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>430000&&q>.35){q-=.1;d=c.toDataURL('image/jpeg',q)}cb(d.length<=430000?d:null)};im.onerror=function(){cb(null)};im.src=fr.result};fr.readAsDataURL(file)}
+function msg(t){var m=document.getElementById('fvrMsg');if(m)m.textContent=t}
+function confirmRep(t){if(t.dataset.ask)return true;t.dataset.ask='1';t.textContent=L('한 번 더 누르면 신고','Tap again to report');return false}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-fvlike],[data-fvrm],[data-fvrsend],[data-fvrpost],[data-fvstar],[data-fvrep]');if(!t)return;
+ if(t.dataset.fvlike!=null){if(!ME){RVMODE='login';redraw();return}var id=t.dataset.fvlike;api('/rv/like',{method:'POST',body:{f:id}}).then(function(j){if(j._st!==200)return;(RVS[id]||(RVS[id]={n:0,avg:0,likes:0})).likes=j.likes;MINE.likes=(MINE.likes||[]).filter(function(x){return x!==id});if(j.liked)MINE.likes.push(id);redraw()});return}
+ if(t.dataset.fvrm!=null){RVMODE=t.dataset.fvrm||null;STAR=(myRv(OPEN)||{}).rating||0;redraw();return}
+ if(t.dataset.fvstar){STAR=+t.dataset.fvstar;document.querySelectorAll('[data-fvstar]').forEach(function(b){b.className=+b.dataset.fvstar<=STAR?'on':'';b.setAttribute('aria-checked',+b.dataset.fvstar===STAR?'true':'false')});return}
+ if(t.dataset.fvrsend){var id=t.dataset.fvrsend,f=document.getElementById('fvrImg').files[0],plan=document.getElementById('fvrPlan').value;if(!f){msg(L('사진을 골라 주세요','Choose a screenshot'));return}msg(L('보내는 중…','Sending…'));
+  shrink(f,function(d){if(!d){msg(L('사진이 너무 큽니다','Image is too large'));return}api('/rv/proof',{method:'POST',body:{f:id,plan:plan,img:d}}).then(function(j){if(j.ok){MINE.proofs=[{firm:id,st:'new',plan:plan}].concat(MINE.proofs||[]);RVMODE=null;redraw()}else msg(j.error==='exists'?L('이미 보냈습니다','Already sent'):j.error==='limit'?L('오늘은 더 보낼 수 없습니다','Daily limit reached'):L('보내지 못했습니다','Could not send'))})});return}
+ if(t.dataset.fvrpost){var id=t.dataset.fvrpost,body=(document.getElementById('fvrBody').value||'').trim();if(!STAR){msg(L('별점을 골라 주세요','Pick a rating'));return}if(body.length<10){msg(L('10자 이상 써 주세요','Write at least 10 characters'));return}
+  api('/rv/post',{method:'POST',body:{f:id,rating:STAR,body:body}}).then(function(j){if(j.ok){MINE.reviews=(MINE.reviews||[]).filter(function(x){return x.firm!==id}).concat([{firm:id,rating:STAR,body:body}]);RVMODE=null;STAR=0;rvFirm(id);api('/rv/sum').then(function(s){if(s.firms){RVS=s.firms;redraw()}})}else msg(L('저장하지 못했습니다','Could not save'))});return}
+ if(t.dataset.fvrep){if(!confirmRep(t))return;api('/rv/report',{method:'POST',body:{id:+t.dataset.fvrep}}).then(function(){t.textContent=L('신고됨','Reported');t.disabled=true});return}});
+css+='.fvr{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}.fvr-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fvr-hd h4{margin:0 6px 0 0;font-size:.95rem}.fvr-hd b{font-size:.85rem}.fvr-hd i{font-style:normal;font-size:.75rem;color:#8E8E8E}'+
+'.fvr-like{all:unset;cursor:pointer;margin-left:auto;font-size:.8rem;padding:6px 11px;border-radius:10px;background:rgba(255,255,255,.07);color:#ddd}.fvr-like.on{background:rgba(242,138,156,.18);color:#F28A9C}'+
+'.fvr-act{margin:10px 0}.fvr-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:40px;padding:0 15px;border-radius:12px;background:#C4F82A;color:#000;font-weight:700;font-size:.85rem}.fvr-sub{display:block;font-size:.74rem;color:#8E8E8E;margin-top:6px}'+
+'.fvr-box{display:flex;flex-direction:column;gap:9px;margin:10px 0;padding:13px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}.fvr-g,.fvr-t{display:flex;align-items:center;justify-content:center;gap:9px;height:44px;border-radius:12px;font-weight:700;font-size:.88rem;text-decoration:none}.fvr-g{background:#fff;color:#1f1f1f}.fvr-g svg{width:18px;height:18px}.fvr-t{background:rgba(42,171,238,.16);color:#7cc8f5}'+
+'.fvr-x{all:unset;cursor:pointer;font-size:.8rem;color:#aaa;padding:8px 4px}.fvr-row{display:flex;gap:10px;align-items:center}.fvr-l{display:flex;flex-direction:column;gap:5px;font-size:.76rem;color:#aaa}.fvr-l select,.fvr-l input,#fvrBody{font:inherit;font-size:16px;color:#fff;background:#141414;border:1px solid #2a2a2a;border-radius:10px;padding:9px 10px;box-sizing:border-box;width:100%}'+
+'.fvr-pick{display:flex;gap:4px}.fvr-pick button{all:unset;cursor:pointer;font-size:1.7rem;line-height:1;color:#3a3a3a;padding:2px 3px}.fvr-pick button.on{color:#F5C451}.fvr-msg{font-size:.76rem;color:#F28A9C}'+
+'.fvr-it{padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}.fvr-ih{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.78rem}.fvr-ih b{font-size:.82rem}.fvr-ih i{font-style:normal;color:#777;margin-left:auto}.fvr-ok{font-size:.7rem;color:#9BD86B}.fvr-it p{margin:5px 0 0;font-size:.85rem;line-height:1.5;white-space:pre-line;word-break:break-word}.fvr-rep{all:unset;cursor:pointer;font-size:.7rem;color:#777;margin-top:4px}.fvr-st{letter-spacing:1px}';
+
 function redraw(){mountQ();var a=document.getElementById('fvfList');if(a)list(a);runQ();var b=document.getElementById('fvfDeals');if(b)deals(b);if(OPEN){var o=build().filter(function(x){return x.id===OPEN})[0];if(o)document.querySelector('#fvfSheet .fvf-pn').innerHTML=sheetHtml(o)}}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-fvf],[data-fvk],[data-fvt],[data-fvx],[data-fvr],[data-fvq]');if(!t)return;
  if(t.dataset.fvq){var q=t.dataset.fvq.split('|');openF(q[0],true,+q[1]);return}
@@ -116,7 +169,7 @@ window.addEventListener('popstate',function(){if(!/^#firm=/.test(location.hash))
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 addCss();
 var v=(document.currentScript&&document.currentScript.dataset.v)||'1';
-Promise.all([fetch('prop-catalog.json?v='+v).then(function(r){return r.json()}),fetch('prop-firms.json?v=20261214f').then(function(r){return r.json()})]).then(function(a){CAT=a[0];PF=a[1];redraw();
+Promise.all([fetch('prop-catalog.json?v='+v).then(function(r){return r.json()}),fetch('prop-firms.json?v=20261214f').then(function(r){return r.json()})]).then(function(a){CAT=a[0];PF=a[1];redraw();rvLoad();if(/[?&]login=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
  var m=location.hash.match(/^#firm=(.+)/);if(m)openF(m[1],false);
  fetch('https://api.fillview.trade/propdeals').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.firms){LIVE=j;redraw()}}).catch(function(){})}).catch(function(){});
 })();

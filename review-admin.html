@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>리뷰 관리 — Fillview</title><link rel="icon" href="favicon.png?v=5">
+<style>
+body{margin:0;background:#000;color:#fff;font-family:-apple-system,system-ui,"Pretendard",sans-serif;font-size:15px}
+.w{max-width:760px;margin:0 auto;padding:18px}h1{font-size:1.3rem;margin:6px 0 14px}h2{font-size:1rem;margin:22px 0 10px}
+.c{border:1px solid #232323;background:#111214;border-radius:14px;padding:12px;margin:0 0 10px}.c img{max-width:100%;border-radius:10px;display:block;margin:8px 0}
+.m{font-size:.8rem;color:#8E8E8E}.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;font-size:.85rem;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}.ok{background:#C4F82A;color:#000;font-weight:700}.no{background:#2a2a2a;color:#fff}
+input{font:inherit;font-size:16px;background:#141414;color:#fff;border:1px solid #2a2a2a;border-radius:10px;padding:8px;flex:1;min-width:0}
+</style></head><body><div class="w">
+<h1>리뷰 관리</h1><p class="m" id="st">불러오는 중…</p>
+<h2>구매 인증 대기</h2><div id="pf"></div>
+<h2>신고된 리뷰</h2><div id="rp"></div>
+</div>
+<script>
+var API='https://api.fillview.trade';
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(p,b){return fetch(API+p,{method:b?'POST':'GET',credentials:'include',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()})}
+function load(){api('/rv/admin').then(function(j){var st=document.getElementById('st');
+ if(j.error){st.textContent=j.error==='login'?'앱(app.fillview.trade)에서 운영자 계정으로 로그인한 뒤 다시 여세요.':'운영자만 볼 수 있습니다.';return}
+ st.textContent='인증 '+j.proofs.length+'건 · 신고 '+j.reports.length+'건';
+ document.getElementById('pf').innerHTML=j.proofs.length?j.proofs.map(function(p){return '<div class="c"><b>'+E(p.firm)+'</b> · '+E(p.plan)+'<div class="m">'+E(p.name)+' · '+new Date(p.at).toLocaleString()+'</div>'+(p.img?'<img src="'+E(p.img)+'" alt="구매 인증 사진">':'')+'<div class="r"><input id="n'+p.id+'" placeholder="메모(거절 이유 등)"><button class="ok" data-d="'+p.id+'" data-ok="1">승인</button><button class="no" data-d="'+p.id+'" data-ok="">거절</button></div></div>'}).join(''):'<p class="m">없음</p>';
+ document.getElementById('rp').innerHTML=j.reports.length?j.reports.map(function(x){return '<div class="c"><b>'+E(x.firm)+'</b> · ★'+E(x.rating)+' · '+E(x.st)+'<p>'+E(x.body)+'</p><div class="m">신고 이유: '+E(x.why||'-')+'</div><div class="r"><button class="no" data-h="'+x.rid+'">숨기기</button><button class="ok" data-h="'+x.rid+'" data-show="1">문제없음</button></div></div>'}).join(''):'<p class="m">없음</p>'})}
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.dataset.d){api('/rv/decide',{id:+t.dataset.d,ok:!!t.dataset.ok,note:(document.getElementById('n'+t.dataset.d)||{}).value||''}).then(load)}
+ if(t.dataset.h){api('/rv/hide',{id:+t.dataset.h,show:!!t.dataset.show}).then(load)}});
+load();
+</script></body></html>
