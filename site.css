@@ -127,3 +127,8 @@ h2.sec{font-size:clamp(1.6rem,3.2vw,2.1rem);margin:72px 0 18px;letter-spacing:-.
 @media(min-width:760px){.papp{grid-template-columns:1fr 280px;padding:30px}}
 .papp h2{margin:0 0 8px;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em}.papp p{margin:0 0 18px;color:var(--mute)}.papp .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .papp img{width:100%;max-width:280px;height:auto;border-radius:22px;border:1px solid var(--line);justify-self:center}
+
+.f2g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}@media(max-width:340px){.f2g{grid-template-columns:minmax(0,1fr)}}
+.f2c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}.f2c h3{margin:10px 0 6px;font-size:1.05rem}.f2c p{margin:0;color:var(--mute);font-size:.94rem;line-height:1.6}
+.f2g3 .f2c h3{margin-top:0}.f2i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.phero .ctas .btn:first-child,.papp .ctas .btn:first-child{background:var(--acc)!important;color:#000!important;border-color:var(--acc)!important}
