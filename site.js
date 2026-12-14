@@ -58,3 +58,8 @@ Object.assign(I18N.pt,{"wp.h": "O que é trading prop?", "wp.p": "Uma mesa prop 
   /* 아이콘이 안 오면 첫 글자만 */
   document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('exi'))t.remove()},true);
 })();
+/* 프롭 알아보기 링크 (2026-12-14) */
+Object.assign(I18N.ko,{"nav.learn": "프롭 알아보기", "wp.more": "원리·역사·법까지 자세히 보기 →"});
+Object.assign(I18N.zh,{"nav.learn": "了解自营交易", "wp.more": "原理、历史与法规 →"});
+Object.assign(I18N.es,{"nav.learn": "Aprender", "wp.more": "Cómo funciona, historia y ley →"});
+Object.assign(I18N.pt,{"nav.learn": "Aprender", "wp.more": "Como funciona, história e leis →"});

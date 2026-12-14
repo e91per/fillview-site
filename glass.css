@@ -194,3 +194,4 @@ html:not([lang=ko]) body{word-break:normal!important}
 .tile{border-radius:11px!important}.nm b{font-size:.94rem!important}.pr b{font-size:1rem!important}
 .sheet{border-radius:20px 20px 0 0!important}@media(min-width:760px){.sheet{border-radius:20px!important}}
 .pbig b{font-size:1.6rem!important}
+.wpm{margin:10px 0 0;font-size:.84rem}.wpm a{color:var(--acc,#C4F82A);text-decoration:none;font-weight:600}
