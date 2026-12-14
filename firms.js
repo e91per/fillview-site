@@ -51,15 +51,15 @@ function card(o){var c=o.c,ks=(c.k||[]).map(function(k){return KN[k]?L(KN[k][0],
  '<b>'+(o.min!=null?L((c.cur==='eur'?'≈':'')+fm(o.min,c.cur==='eur')+'부터','from '+(c.cur==='eur'?'≈':'')+fm(o.min,c.cur==='eur')):'–')+'</b></span></button>'}
 function list(el){var all=build(),fl=all.filter(function(o){return FILTER==='all'||(o.c.k||[]).indexOf(FILTER)>=0});
  el.innerHTML='<div class="fvf-tb">'+[['all',L('전체','All')],['cfd',L('외환·CFD','Forex · CFD')],['fut',L('선물','Futures')],['crypto',L('코인','Crypto')]].map(function(a){return '<button data-fvk="'+a[0]+'" class="'+(FILTER===a[0]?'on':'')+'">'+a[1]+'</button>'}).join('')+'</div><div class="fvf-grid">'+fl.map(card).join('')+'</div>'+
- '<p class="fvf-note" style="margin-top:10px">'+E(L('회사 이름과 로고는 각 회사의 상표이며 Fillview와 제휴 관계가 아닙니다. 금액은 모두 미국 달러입니다. 유로로 받는 회사는 1€ = $'+CAT.eur+' 로 환산했습니다(≈ 표시). 정가 기준이며, 결제 전 회사 공식 페이지에서 확인하세요. 확인일 '+CAT.chk,'Firm names and logos are trademarks of their owners and do not imply any affiliation with Fillview. All prices in US dollars. Firms that charge in euros are converted at €1 = $'+CAT.eur+' (marked ≈). List prices; confirm on the firm\'s site before you pay. Checked '+CAT.chk))+'</p>'}
+ '<p class="fvf-note" style="margin-top:10px">'+E(L('≈ 유로 결제를 달러로 환산 · 확인 '+CAT.chk,'≈ euro price converted to USD · checked '+CAT.chk))+'</p>'}
 function deals(el){var ds=build().filter(function(o){return o.c.deal&&!o.c.warn}).sort(function(a,b){return b.c.deal.pct-a.c.deal.pct});
  el.innerHTML=ds.length?'<div class="fvf-dl">'+ds.map(function(o){return '<button class="fvf-dc" data-fvf="'+o.id+'">'+tile(o.f)+'<span><b>'+E(o.f)+'</b><span>'+E(T(o.c.deal))+'</span></span><strong>−'+o.c.deal.pct+'%</strong></button>'}).join('')+'</div><p class="fvf-note" style="margin-top:8px">'+E(L('공식 사이트나 리뷰 사이트에 표시된 할인 기준('+(LIVE&&LIVE.at?LIVE.at.slice(0,10):CAT.chk)+' 확인). 할인 코드가 필요하거나 기간이 끝났을 수 있으니 결제 전에 공식 페이지에서 확인하세요. 광고·제휴가 아닙니다.','Discounts as shown on official or review sites (checked '+(LIVE&&LIVE.at?LIVE.at.slice(0,10):CAT.chk)+'). A code may be needed or the offer may have ended; confirm on the firm\'s site. Not ads or affiliate links.'))+'</p>':'<p class="fvf-note">'+L('지금 확인된 할인이 없습니다.','No discounts found right now.')+'</p>'}
 function sheetHtml(o){var c=o.c,g=c.groups[Math.min(TAB,c.groups.length-1)],eurG=c.cur==='eur'&&!g.usd;
  var h='<div class="fvf-hd">'+tile(o.f)+'<div><h3>'+E(o.f)+'</h3><span class="fvf-note" style="margin:0">'+(o.tr?L('신뢰 지수 ','Trust index ')+o.tr+' · ':'')+'<a href="https://'+E(c.dom)+'" target="_blank" rel="noopener" style="color:#bbb">'+E(c.dom)+' ↗</a></span></div><button class="x" data-fvx aria-label="'+L('닫기','Close')+'">×</button></div>';
  if(c.warn)h+='<div class="fvf-warn">⚠ '+E(T(c.warn))+'</div>';
  if(c.deal)h+='<div class="fvf-deal"><b>−'+c.deal.pct+'%</b> '+E(T(c.deal))+' <span style="color:#8E8E8E">· '+E(L(T(c.deal.by)+' 표시 기준',' as shown on '+T(c.deal.by)))+'</span></div>';
- if(c.lite)h+='<p class="fvf-note">'+L('이 회사의 전체 상품은 아직 확인 중입니다. 지금은 대표 상품만 보여 줍니다.','We are still checking this firm\'s full list. Showing the main plan only.')+'</p>';
- if(c.partcfd)h+='<p class="fvf-note">'+L('외환·CFD 상품은 확인 중입니다.','Forex/CFD plans are still being checked.')+'</p>';
+
+
  if(c.groups.length>1)h+='<div class="fvf-gt">'+c.groups.map(function(x,i){return '<button data-fvt="'+i+'" class="'+(i===TAB?'on':'')+'">'+E(x.g)+'</button>'}).join('')+'</div>';
  g.items.forEach(function(it){var eu=eurG||it.eurRows,hasA=it.rows.some(function(r){return r[3]}),hasR=it.rows.some(function(r){return r[4]});
   h+='<div class="fvf-pg"><h4>'+E(it.p)+'<i>'+(it.bill==='mo'?L('매달 결제','Monthly'):L('1회 결제','One-time'))+'</i>'+(it.part?'<i>· '+L('일부 크기만 확인','Some sizes only')+'</i>':'')+(eu?'<i>· € '+L('결제, 달러 환산','billing, converted')+'</i>':'')+'</h4>'+
@@ -86,4 +86,4 @@ var v=(document.currentScript&&document.currentScript.dataset.v)||'1';
 Promise.all([fetch('prop-catalog.json?v='+v).then(function(r){return r.json()}),fetch('prop-firms.json?v=20261214f').then(function(r){return r.json()})]).then(function(a){CAT=a[0];PF=a[1];redraw();
  var m=location.hash.match(/^#firm=(.+)/);if(m)openF(m[1],false);
  fetch('https://api.fillview.trade/propdeals').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.firms){LIVE=j;redraw()}}).catch(function(){})}).catch(function(){});
-})();
+})();'<p class="fvf-note" style="margin-top:8px">'+E(L('확인 ','Checked ')+(LIVE&&LIVE.at?LIVE.at.slice(0,10):CAT.chk))
