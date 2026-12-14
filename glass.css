@@ -195,3 +195,6 @@ html:not([lang=ko]) body{word-break:normal!important}
 .sheet{border-radius:20px 20px 0 0!important}@media(min-width:760px){.sheet{border-radius:20px!important}}
 .pbig b{font-size:1.6rem!important}
 .wpm{margin:10px 0 0;font-size:.84rem}.wpm a{color:var(--acc,#C4F82A);text-decoration:none;font-weight:600}
+/* 새 로고 (2026-12-14): i 점 = 진입 ▲·청산 ▼, 앞에 아이콘 마크 */
+.fvw{white-space:nowrap;line-height:1;display:inline-block}.fvw-i{position:relative;display:inline-block;line-height:1}.fvw-i svg{position:absolute;left:50%;top:.005em;width:.24em;height:.205em;transform:translateX(-50%);fill:currentColor}.fvw-dn svg{fill:var(--fvw-lime,#C4F82A)}.fvw-mk{width:1.15em;height:1.15em;flex:none;display:block}.fvw-lk{display:inline-flex;align-items:center;gap:.32em}
+.logo.fvw-lk{text-decoration:none;color:#fff}
