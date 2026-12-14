@@ -66,14 +66,49 @@ function sheetHtml(o){var c=o.c,g=c.groups[Math.min(TAB,c.groups.length-1)],eurG
   (it.pid?'<button class="fvf-rl" data-fvr="'+E(it.pid)+'">'+L('규칙 전부 보기 →','See all rules →')+'</button>':'')+'</div>'});
  h+='<div class="fvf-src">'+L('출처: ','Source: ')+(c.src||[]).map(function(s){return /^https?:/.test(s)?'<a href="'+E(s)+'" target="_blank" rel="noopener">'+E(s.replace(/^https?:\/\//,'').split('/')[0])+'</a>':E(s)}).join(' · ')+' · '+L('정가, 확인일 ','List prices, checked ')+CAT.chk+'</div>';
  return h}
-function openF(id,push){var o=build().filter(function(x){return x.id===id})[0];if(!o)return;OPEN=id;TAB=0;var s=document.getElementById('fvfSheet');
+function openF(id,push,tab){var o=build().filter(function(x){return x.id===id})[0];if(!o)return;OPEN=id;TAB=tab||0;var s=document.getElementById('fvfSheet');
  if(!s){s=document.createElement('div');s.id='fvfSheet';s.innerHTML='<div class="bk" data-fvx></div><div class="fvf-pn" role="dialog" aria-modal="true"></div>';document.body.appendChild(s)}
  s.querySelector('.fvf-pn').innerHTML=sheetHtml(o);s.classList.add('on');document.documentElement.style.overflow='hidden';
  if(push!==false){try{history.pushState({fvf:id},'','#firm='+id)}catch(e){}}}
 function closeF(back){var s=document.getElementById('fvfSheet');if(!s||!s.classList.contains('on'))return;s.classList.remove('on');document.documentElement.style.overflow='';OPEN=null;
  if(back!==false&&/^#firm=/.test(location.hash)){try{history.back()}catch(e){}}}
-function redraw(){var a=document.getElementById('fvfList');if(a)list(a);var b=document.getElementById('fvfDeals');if(b)deals(b);if(OPEN){var o=build().filter(function(x){return x.id===OPEN})[0];if(o)document.querySelector('#fvfSheet .fvf-pn').innerHTML=sheetHtml(o)}}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-fvf],[data-fvk],[data-fvt],[data-fvx],[data-fvr]');if(!t)return;
+
+/* ---------- 검색: "10만불 코인 1단계", "100k futures under $300" ---------- */
+var Q='';
+function parseQ(q){var s=' '+q.toLowerCase().replace(/,/g,'')+' ',o={};
+ var b=s.match(/\$?\s*(\d+(?:\.\d+)?)\s*(만|천)?\s*(?:달러|불|usd|\$)?\s*(이하|미만|아래|까지|under|below|max|or less)/)||s.match(/(?:under|below|max|최대)\s*\$?\s*(\d+(?:\.\d+)?)()/);
+ if(b){var v=+b[1]*(b[2]==='만'?1e4:b[2]==='천'?1e3:1);o.max=v;s=s.replace(b[0],' ')}
+ var m=s.match(/(\d+(?:\.\d+)?)\s*(만\s*(?:불|달러)?|k\b|천\s*(?:불|달러)?)/)||s.match(/\$\s*(\d{4,7})\b()/)||s.match(/\b(\d{4,7})\s*(?:불|달러|usd)?\b()/);
+ if(m){var u=m[2]||'';var n=+m[1]*(/^만/.test(u)?1e4:/^k/.test(u)?1e3:/^천/.test(u)?1e3:1);if(n>=1000)o.size=n}
+ if(/코인|크립토|crypto|비트|btc|bitcoin|이더|eth/.test(s))o.k='crypto';else if(/선물|futures|퓨처스/.test(s))o.k='fut';else if(/외환|fx|forex|cfd/.test(s))o.k='cfd';
+ if(/즉시|인스턴트|instant|direct|바로/.test(s))o.st='i';else if(/1\s*단계|원\s*스텝|1\s*-?\s*step|one\s*step|1\s*-?\s*phase|1단/.test(s))o.st='1';else if(/2\s*단계|투\s*스텝|2\s*-?\s*step|two\s*step|2\s*-?\s*phase|2단/.test(s))o.st='2';else if(/3\s*단계|3\s*-?\s*step|3\s*-?\s*phase/.test(s))o.st='3';
+ if(/매달|월\s*결제|월정액|monthly|구독/.test(s))o.bill='mo';else if(/1회|한\s*번|one-?time/.test(s))o.bill='once';
+ var nm=build().filter(function(f){var w=f.f.toLowerCase();return s.indexOf(w)>=0||w.split(/\s+/).some(function(t){return t.length>3&&!/^(futures|funded|funding|trading|trader|capital|group|markets|fund|crypto|prop)$/.test(t)&&s.indexOf(' '+t)>=0})});if(nm.length&&nm.length<4)o.firms=nm.map(function(f){return f.id});
+ return o}
+function stepOf(t){t=t.toLowerCase();if(/instant|direct|ignite|fasttrack|lightning|즉시/.test(t))return 'i';if(/3-?(step|phase)|3단계/.test(t))return '3';if(/2-?(step|phase)|2-?phases|two|high stakes/.test(t))return '2';if(/1-?(step|phase)|one|growth \(|1단계/.test(t))return '1';return ''}
+function pk(c,g,it){var ks=c.k||[];if(ks.length<2||ks.indexOf('fut')<0)return ks;return /futures|선물/i.test(g.g)||it.bill==='mo'?['fut']:ks.filter(function(x){return x!=='fut'})}
+function rowsAll(){var out=[];build().forEach(function(o){var c=o.c;c.groups.forEach(function(g,gi){var eurG=c.cur==='eur'&&!g.usd;g.items.forEach(function(it){var eu=eurG||it.eurRows,st=stepOf(it.p+' '+g.g);
+ it.rows.forEach(function(r){var v=usd(r[2],eu);if(v==null)return;out.push({o:o,gi:gi,g:g.g,p:it.p,size:r[1],lab:r[0],v:v,eu:eu,bill:it.bill,st:st,k:pk(c,g,it)})})})})});return out}
+function runQ(){var box=document.getElementById('fvfRes'),grid=document.querySelector('#fvfList .fvf-grid'),tb=document.querySelector('#fvfList .fvf-tb');if(!box)return;
+ if(!Q.trim()){box.innerHTML='';if(grid)grid.style.display='';if(tb)tb.style.display='';return}
+ if(grid)grid.style.display='none';if(tb)tb.style.display='none';
+ var p=parseQ(Q),chips=[];if(p.size)chips.push(L('계좌 ','Account ')+sz(p.size));if(p.k)chips.push(L(KN[p.k][0],KN[p.k][1]));if(p.st)chips.push(p.st==='i'?L('즉시 펀딩','Instant'):L(p.st+'단계',p.st+'-step'));if(p.max)chips.push('≤ $'+p.max.toLocaleString('en-US'));if(p.bill)chips.push(p.bill==='mo'?L('매달','Monthly'):L('1회','One-time'));if(p.firms)chips.push(p.firms.length+L('개 회사',' firms'));
+ var rs=rowsAll().filter(function(x){return(!p.size||x.size===p.size)&&(!p.k||x.k.indexOf(p.k)>=0)&&(!p.st||x.st===p.st)&&(!p.max||x.v<=p.max)&&(!p.bill||x.bill===p.bill)&&(!p.firms||p.firms.indexOf(x.o.id)>=0)});
+ rs.sort(function(a,b){return a.v-b.v});var n=rs.length;rs=rs.slice(0,40);
+ box.innerHTML='<div class="fvq-chips">'+(chips.length?chips.map(function(c){return '<span>'+E(c)+'</span>'}).join(''):'<span>'+L('조건을 못 알아들었습니다','Could not read the query')+'</span>')+'<em>'+n+L('개','')+'</em></div>'+
+ (n?'<div class="fvq-list">'+rs.map(function(x){return '<button class="fvq-r" data-fvq="'+x.o.id+'|'+x.gi+'">'+tile(x.o.f)+'<span class="fvf-m"><b>'+E(x.o.f)+'</b><span>'+E(x.p===x.g||x.g.indexOf(x.p)>=0?x.g:x.g+' · '+x.p)+'</span></span><span class="fvf-r"><b>'+(x.eu?'≈':'')+fm(x.v,x.eu)+'</b><i>'+E(sz(x.size,x.lab))+' · '+(x.bill==='mo'?L('매달','/mo'):L('1회','once'))+'</i></span></button>'}).join('')+'</div>':'<p class="fvf-note">'+L('조건에 맞는 상품이 없습니다. 조건을 하나 빼 보세요.','No plans match. Try removing a condition.')+'</p>')}
+function mountQ(){var l=document.getElementById('fvfList');if(!l||document.getElementById('fvfQ'))return;
+ var w=document.createElement('div');w.className='fvq';w.innerHTML='<label class="fvq-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="fvfQ" type="search" autocomplete="off" enterkeyhint="search"></label><div id="fvfRes"></div>';
+ l.parentNode.insertBefore(w,l);var i=document.getElementById('fvfQ');function ph(){i.placeholder=L('예: 10만불 코인 1단계, 선물 300달러 이하','e.g. 100k crypto 1-step, futures under $300');i.setAttribute('aria-label',L('상품 검색','Search plans'))}ph();
+ new MutationObserver(function(){ph();runQ()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ i.addEventListener('input',function(){Q=i.value;runQ()})}
+css+='.fvq{margin:0 0 12px}.fvq-in{display:flex;align-items:center;gap:9px;height:46px;padding:0 14px;border-radius:14px;background:rgba(16,17,20,.86);border:1px solid rgba(255,255,255,.12)}.fvq-in:focus-within{border-color:#C4F82A}.fvq-in svg{width:18px;height:18px;color:#8E8E8E;flex:none}.fvq-in input{all:unset;flex:1;min-width:0;font-size:16px;color:#fff}.fvq-in input::placeholder{color:#777}'+
+'.fvq-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 8px}.fvq-chips span{font-size:.74rem;padding:4px 9px;border-radius:8px;background:rgba(196,248,42,.12);color:#C4F82A;font-weight:700}.fvq-chips em{font-style:normal;margin-left:auto;font-size:.74rem;color:#8E8E8E}'+
+'.fvq-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.fvq-r{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;background:rgba(16,17,20,.82);border:1px solid rgba(255,255,255,.08);min-width:0}.fvq-r:hover{border-color:rgba(196,248,42,.35)}';
+
+function redraw(){mountQ();var a=document.getElementById('fvfList');if(a)list(a);runQ();var b=document.getElementById('fvfDeals');if(b)deals(b);if(OPEN){var o=build().filter(function(x){return x.id===OPEN})[0];if(o)document.querySelector('#fvfSheet .fvf-pn').innerHTML=sheetHtml(o)}}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-fvf],[data-fvk],[data-fvt],[data-fvx],[data-fvr],[data-fvq]');if(!t)return;
+ if(t.dataset.fvq){var q=t.dataset.fvq.split('|');openF(q[0],true,+q[1]);return}
  if(t.dataset.fvf){openF(t.dataset.fvf)}else if(t.dataset.fvk){FILTER=t.dataset.fvk;redraw()}else if(t.dataset.fvt!=null){TAB=+t.dataset.fvt;redraw()}else if(t.hasAttribute('data-fvx')){closeF()}
  else if(t.dataset.fvr){var pid=t.dataset.fvr;closeF(false);if(typeof window.detail==='function'){try{history.replaceState(null,'','#'+pid)}catch(x){}window.detail(pid,true)}else location.href='prop.html#'+pid}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeF()});
