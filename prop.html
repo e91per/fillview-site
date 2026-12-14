@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prop firm challenges compared — Fillview</title><link rel="icon" href="favicon.png?v=3">
+<meta name="description" content="Compare prop firm challenges by price, daily and max loss, profit split and payouts. Rules from each firm's official page, firms with payout problems removed.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#000;--card:#141414;--chip:#232323;--ink:#fff;--mute:#8E8E8E;--line:#232323;--acc:#C4F82A;--accink:#000;--win:#25A750;--loss:#D9475F;--warn:#F5B83D}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+a{color:var(--acc)}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;gap:14px;height:60px}.logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:inherit}.logo i{color:var(--acc);font-style:normal}
+.grow{flex:1}.nl{font-size:.9rem;color:var(--mute);text-decoration:none}
+.lang{border:1px solid var(--line);background:transparent;border-radius:99px;padding:.3rem .7rem;font:inherit;font-size:.82rem;color:var(--mute);cursor:pointer}
+.hero{padding:44px 0 10px}.hero h1{font-size:clamp(1.9rem,5.4vw,3.1rem);letter-spacing:-.035em;line-height:1.12;margin:0 0 12px}.hero h1 i{font-style:normal;color:var(--acc)}
+.hero p{color:#BDBDBD;margin:0;max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:120px}
+.stats b{display:block;font-size:1.35rem;letter-spacing:-.02em}.stats span{font-size:.78rem;color:var(--mute)}
+.bar{padding:14px 0 6px;margin-top:22px}@media (min-width:900px){.bar{position:sticky;top:60px;z-index:10;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:.42rem .9rem;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.sortr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--mute)}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.45rem .7rem;font:inherit;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;padding:16px 0}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;min-width:0;transition:border-color .15s}
+.card:hover{border-color:#3a3a3a}.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;min-width:0}
+.tile{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:.86rem;color:#fff;background:hsl(var(--h) 45% 26%)}
+.tile.big{width:56px;height:56px;border-radius:16px;font-size:1.05rem}
+.nm{flex:1;min-width:0;display:flex;flex-direction:column}.nm b{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm span{font-size:.8rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{text-align:right;flex:none}.pr b{display:block;font-size:1.15rem}.pr span{font-size:.7rem;color:var(--mute)}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#0c0c0c;border-radius:14px;padding:10px 6px;margin-top:14px}
+.st div{text-align:center;min-width:0}.st i{display:block;font-style:normal;font-size:.68rem;color:var(--mute)}.st b{font-size:.9rem;white-space:nowrap}
+.st em{font-style:normal;font-size:.62rem;color:var(--mute);margin-left:2px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.tags span{font-size:.72rem;color:#BDBDBD;border:1px solid var(--line);border-radius:99px;padding:2px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w{color:var(--warn);font-style:normal}.g{color:var(--win);font-style:normal}
+.cta{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--mute)}.cta b{color:var(--acc);font-weight:700}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+h2.sec{font-size:1.5rem;letter-spacing:-.02em;margin:48px 0 10px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.how b{display:block;margin-bottom:4px}.how p{margin:0;color:#BDBDBD;font-size:.9rem}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px}.ex div{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}.ex div:first-child{border-top:0}.ex b{flex:none;min-width:150px}.ex span{color:#BDBDBD}
+.app{margin:48px 0 0;background:linear-gradient(135deg,#141414,#0b0b0b);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.app h3{margin:0 0 4px;font-size:1.25rem}.app p{margin:0;color:#BDBDBD;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-weight:700;padding:.75rem 1.35rem;text-decoration:none;border:1px solid var(--acc);background:var(--acc);color:var(--accink);font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--chip);border-color:var(--chip);color:var(--ink)}
+.disc{font-size:.8rem;color:var(--mute);margin:28px 0 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font-size:.85rem;color:var(--mute)}footer a{color:inherit;margin-right:16px}
+/* 상세 */
+#dlg{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#dlg.on{display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#0d0d0d;border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 28px}
+@media (min-width:760px){#dlg.on{align-items:center}.sheet{border-radius:24px;max-height:88vh}}
+.dh{display:flex;align-items:center;gap:14px}.dh h3{margin:0;font-size:1.35rem}.dh p{margin:2px 0 0;font-size:.82rem;color:var(--mute)}
+.x{margin-left:auto;align-self:flex-start;background:var(--chip);border:0;color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none}
+.pbig{display:flex;align-items:baseline;gap:8px;margin:14px 0 0}.pbig b{font-size:2rem;letter-spacing:-.03em}.pbig span{font-size:.8rem;color:var(--mute)}
+.steps{display:flex;align-items:center;gap:6px;margin:12px 0 0;overflow-x:auto;scrollbar-width:none}
+.step{flex:none;border:1px solid var(--line);border-radius:12px;padding:6px 12px;text-align:center}.step i{display:block;font-style:normal;font-size:.66rem;color:var(--mute)}.step b{font-size:.92rem}.step.on{border-color:var(--acc)}
+.arr{color:var(--mute)}
+.blk{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 6px}.blk h4{margin:0 0 4px;font-size:.92rem}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem}.kv:first-of-type{border-top:0}
+.kv>span{color:var(--mute);flex:none;max-width:42%}.kv>b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+.pend{color:var(--mute);font-weight:500;font-size:.78rem;border:1px dashed #3a3a3a;border-radius:99px;padding:1px 9px}
+.li{font-size:.88rem;margin:6px 0;color:#D0D0D0;padding-left:14px;position:relative}.li:before{content:'';position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:3px;background:var(--acc)}
+.sig{font-size:.86rem;margin:6px 0;padding:8px 10px;border-radius:12px;background:#1a1a1a}.sig.warn{background:rgba(245,184,61,.1);color:#F5D38A}.sig.good{background:rgba(37,167,80,.1);color:#9BE3B2}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.small{font-size:.76rem;color:var(--mute);margin:10px 0 0}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 9px;background:#1d2a12;color:var(--acc)}.badge.mid{background:#232323;color:#BDBDBD}.badge.bad{background:rgba(217,71,95,.15);color:#F28A9C}
+.szs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:14px}
+</style><link rel="stylesheet" href="glass.css?v=1aa13ce5">
+</head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fillview<i>_</i></a><span class="grow"></span><a class="nl" href="https://app.fillview.trade" data-t="Open app|앱 열기">Open app</a><button class="lang" id="langBtn">한국어</button></div></header>
+<main class="wrap">
+<section class="hero"><h1 id="h1"></h1><p id="sub"></p><div class="stats" id="stats"></div></section>
+<div class="bar"><div class="row" id="fk"></div><div class="row" id="fp"></div><div class="row" id="fs"></div><div class="sortr"><span id="cnt"></span><select id="sort" aria-label="Sort"></select></div></div>
+<div class="grid" id="grid"></div>
+<h2 class="sec" id="howT"></h2><div class="how" id="how"></div>
+<h2 class="sec" id="exT"></h2><div class="ex" id="ex"></div>
+<div class="app"><div><h3 id="appT"></h3><p id="appP"></p></div><a class="btn" href="https://app.fillview.trade" id="appB"></a></div>
+<p class="disc" id="disc"></p>
+</main>
+<footer><div class="wrap"><a href="index.html">Fillview</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="terms.html">Terms · 이용약관</a><a href="privacy.html">Privacy · 개인정보처리방침</a></div></footer>
+<div id="dlg" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<script>
+(function(){
+var LANG='en',D=null,S={k:'all',ph:'all',sz:0,sort:'price'},OPEN=null,DSZ=0;
+function L(ko,en){return LANG==='ko'?ko:en}
+function T(v){return v&&typeof v==='object'?(LANG==='ko'?v.ko:v.en):(v||'')}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var KIND={cfd:['외환·CFD','Forex · CFD'],fut:['선물','Futures'],crypto:['코인','Crypto']};
+var MONO={ftmo2:'FT',ftmo1:'FT',fn2:'FN',fn1:'FN',fnl:'FN',fp2:'FP',t5hs:'5%',gft2:'G',ts:'TS',apex:'AX',tpt:'TP',lucid:'LU',tfy:'TF',hyro:'HY',hyro1:'HY'};
+function tile(x,big){var h=0,s=T(x.f);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return '<span class="tile'+(big?' big':'')+'" style="--h:'+h+'" aria-hidden="true">'+E(MONO[x.id]||s.replace(/[^A-Za-z0-9]/g,'').slice(0,2))+'</span>'}
+function money(v){return v==null?'':'$'+Math.round(v).toLocaleString('en-US')}
+function rule(x,s){var o={};for(var k in x)o[k]=x[k];var z=(x.sz||{})[s]||{};for(k in z)o[k]=z[k];
+  var r={tgt:o.tgt||[],dl:o.dl==null?null:o.dl,ml:o.ml,mx:o.mx,days:o.days};
+  if(x.u==='pct'){r.dl$=r.dl==null?null:s*r.dl/100;r.ml$=s*r.ml/100;r.tgt$=r.tgt.map(function(t){return s*t/100})}else{r.dl$=r.dl;r.ml$=r.ml;r.tgt$=r.tgt}return r}
+function rep(x){return x.u==='pct'?(x.sizes.indexOf(100000)>=0?100000:x.sizes[x.sizes.length-1]):(x.sizes.indexOf(50000)>=0?50000:x.sizes[0])}
+function fv(x,v,usd){return v==null?L('없음','None'):(x.u==='pct'?(+(+v).toFixed(2))+'%':money(usd))}
+function tg(x,r){return x.u==='pct'?r.tgt.join(' + ')+'%':money(r.tgt$[0])}
+function sizeLab(v){return '$'+(v>=1000?v/1000+'K':v)}
+function live(){return D.firms.filter(function(x){return !x.x})}
+function splitN(x){var m=String(T(x.split)).match(/(\d+)\s*%(?!.*\d+\s*%)/);return m?+m[1]:0}
+function rows(){var sz=+S.sz||0;return live().filter(function(x){return(S.k==='all'||x.k===S.k)&&(!sz||x.sizes.indexOf(sz)>=0)}).map(function(x){var s=sz||rep(x),r=rule(x,s),n=r.tgt.length,pct=function(v){return v==null?null:(x.u==='pct'?v:v/s*100)},pr=(x.price||{})[s]||'';
+  return{x:x,s:s,r:r,n:n,dl:pct(x.u==='pct'?r.dl:r.dl$),ml:pct(x.u==='pct'?r.ml:r.ml$),pr:pr,pv:pr?parseFloat(String(pr).replace(/[^0-9.]/g,''))||0:0,sp:splitN(x),p1:(D.p1||{})[x.id]||99,warn:(x.sig||[]).some(function(g){return g.t==='warn'}),good:(x.sig||[]).some(function(g){return g.t==='good'})}})
+  .filter(function(o){return S.ph==='all'||(S.ph==='1'?o.n===1:o.n>=2)}).sort(function(a,b){var s=S.sort;
+   if(s==='price')return(a.pv||1e9)-(b.pv||1e9);if(s==='daily')return(b.dl==null?99:b.dl)-(a.dl==null?99:a.dl);if(s==='max')return(b.ml||0)-(a.ml||0);if(s==='split')return b.sp-a.sp;if(s==='pay')return a.p1-b.p1;return 0})}
+function card(o){var x=o.x,r=o.r,d=D.det[x.id]||{},tags=[];
+  if(d.pay1)tags.push(L('첫 출금 ','1st payout ')+T(d.pay1));else if(d.payf)tags.push(L('출금 ','Payout ')+T(d.payf));
+  if(d.ref)tags.push(T(d.ref));if(x.plat)tags.push(String(T(x.plat)).split(' · ').slice(0,2).join(' · '));
+  return '<button class="card" data-o="'+x.id+'"><div class="top">'+tile(x)+'<span class="nm"><b>'+E(T(x.f))+(o.warn?' <i class="w">⚠</i>':o.good?' <i class="g">✓</i>':'')+'</b><span>'+E(x.p)+' · '+sizeLab(o.s)+' · '+E(L(KIND[x.k][0],KIND[x.k][1]))+'</span></span><span class="pr"><b>'+E(o.pr||'–')+'</b><span>'+(o.pr?(x.pm?L('매달','monthly'):L('1회','one-time')):L('가격 확인 중','price pending'))+'</span></span></div>'+
+   '<div class="st"><div><i>'+L('목표','Target')+'</i><b>'+E(tg(x,r))+'</b></div><div><i>'+L('일일','Daily')+'</i><b>'+fv(x,x.u==='pct'?r.dl:r.dl$,r.dl$)+'</b></div><div><i>'+L('최대','Max')+'</i><b>'+fv(x,x.u==='pct'?r.ml:r.ml$,r.ml$)+'<em>'+(r.mx==='trail'?L('추적','trail'):L('고정','static'))+'</em></b></div><div><i>'+L('배분','Split')+'</i><b>'+E(T(x.split)||'–')+'</b></div></div>'+
+   (tags.length?'<div class="tags">'+tags.slice(0,3).map(function(t){return '<span>'+E(t)+'</span>'}).join('')+'</div>':'')+
+   '<div class="cta"><span></span><b>'+L('규칙 전부 보기 →','See all rules →')+'</b></div></button>'}
+function chips(id,attr,list,cur){document.getElementById(id).innerHTML=list.map(function(a){return '<button class="chip'+(String(cur)===String(a[0])?' on':'')+'" data-'+attr+'="'+a[0]+'">'+E(a[1])+'</button>'}).join('')}
+function render(){var lv=live(),firms={};lv.forEach(function(x){firms[T(x.f)]=1});
+  document.getElementById('h1').innerHTML=L('프롭 챌린지,<br><i>규칙부터</i> 비교하세요','Compare prop challenges<br><i>by the rules</i>');
+  document.getElementById('sub').textContent=L('가격·일일 손실·최대 손실·수익 배분·출금을 한 화면에서. 규칙은 각 회사 공식 페이지에서 확인했고, 출금 문제가 보도된 회사는 뺐어요.','Price, daily and max loss, profit split and payouts side by side. Rules come from each firm\'s official page, and firms with reported payout problems are left out.');
+  document.getElementById('stats').innerHTML=[[Object.keys(firms).length,L('회사','Firms')],[lv.length,L('상품','Plans')],[new Set(D.firms.filter(function(x){return x.x}).map(function(x){return T(x.f)})).size,L('뺀 회사','Firms removed')],[D.chk,L('마지막 확인','Last checked')]].map(function(a){return '<div><b>'+E(a[0])+'</b><span>'+E(a[1])+'</span></div>'}).join('');
+  chips('fk','k',[['all',L('전체','All')],['cfd',L('외환·CFD','Forex · CFD')],['fut',L('선물','Futures')],['crypto',L('코인','Crypto')]],S.k);
+  chips('fp','ph',[['all',L('단계 전체','Any steps')],['1',L('1단계','1-step')],['2',L('2단계','2-step')]],S.ph);
+  chips('fs','sz',[[0,L('대표 크기','Typical size')]].concat([5000,10000,25000,50000,100000,200000].map(function(v){return[v,sizeLab(v)]})),+S.sz||0);
+  document.getElementById('sort').innerHTML=[['price',L('가격 낮은 순','Price: low first')],['daily',L('일일 한도 넓은 순','Daily limit: widest')],['max',L('최대 손실 넓은 순','Max loss: widest')],['split',L('수익 배분 높은 순','Profit split: highest')],['pay',L('첫 출금 빠른 순','First payout: soonest')]].map(function(a){return '<option value="'+a[0]+'"'+(S.sort===a[0]?' selected':'')+'>'+E(a[1])+'</option>'}).join('');
+  var R=rows();document.getElementById('cnt').textContent=L(R.length+'개 상품',R.length+' plans');
+  document.getElementById('grid').innerHTML=R.length?R.map(card).join(''):'<p class="empty">'+L('조건에 맞는 상품이 없어요.','No plans match these filters.')+'</p>';
+  document.getElementById('howT').textContent=L('어떻게 고르고 빼나요','How we list and remove firms');
+  document.getElementById('how').innerHTML=[[L('공식 규칙만','Official rules only'),L('숫자는 회사 공식 페이지에서 직접 확인해요. 못 찾은 칸은 지어내지 않고 "확인 중"으로 둬요.','Every number is checked on the firm\'s own page. Anything we can\'t find stays "Not confirmed" instead of a guess.')],[L('출금 문제 = 제외','Payout problems = out'),L('Trustpilot 경고·평점 삭제, 규제 기관 경고, 출금 거절·중단 보도가 있으면 목록에서 빼요.','A Trustpilot warning or removed rating, a regulator warning, or reported payout refusals or halts takes a firm off the list.')],[L('순서는 정렬로만','Order = your sort'),L('제휴 링크가 생겨도 순서는 바뀌지 않고, 링크마다 "제휴 링크"라고 표시해요.','Affiliate links, when added, never change the order and are always labelled "Affiliate".')]].map(function(a){return '<div><b>'+E(a[0])+'</b><p>'+E(a[1])+'</p></div>'}).join('');
+  var ex={};D.firms.filter(function(x){return x.x}).forEach(function(x){ex[T(x.f)]=x});
+  document.getElementById('exT').textContent=L('뺀 회사','Firms we removed');
+  document.getElementById('ex').innerHTML=Object.keys(ex).map(function(k){return '<div><b>'+E(k)+'</b><span>'+E(T(ex[k].x))+'</span></div>'}).join('');
+  document.getElementById('appT').textContent=L('산 다음엔, Fillview 앱으로','After you buy, use the Fillview app');
+  document.getElementById('appP').textContent=L('오늘 더 잃어도 되는 금액을 계산하고, cTrader 연결이나 MT5 파일로 매매 기록을 가져와요. 차트에는 금·나스닥 같은 프롭 종목을 모아 뒀어요.','See how much you can still lose today, pull in trades from cTrader or an MT5 file, and chart prop instruments like gold and the Nasdaq.');
+  document.getElementById('appB').textContent=L('앱 열기','Open the app');
+  document.getElementById('disc').textContent=L('Fillview는 투자 조언이나 매수·매도 신호를 주지 않고 수익을 보장하지 않아요. 가격은 할인 전 정가이며 회사가 언제든 바꿀 수 있으니, 사기 전에 회사 공식 규칙을 꼭 확인하세요.','Fillview gives no investment advice or buy/sell signals and promises no profits. Prices are list prices before discounts and firms can change them at any time — always check the firm\'s official rules before buying.');
+  if(OPEN)detail(OPEN,true)}
+function detail(id,keep){var x=null;D.firms.forEach(function(y){if(y.id===id&&!y.x)x=y});if(!x)return close();OPEN=id;var d=D.det[x.id]||{};
+  var s=(DSZ&&x.sizes.indexOf(DSZ)>=0)?DSZ:((+S.sz&&x.sizes.indexOf(+S.sz)>=0)?+S.sz:rep(x)),r=rule(x,s),pr=(x.price||{})[s]||'';
+  var pend='<span class="pend">'+L('확인 중','Not confirmed')+'</span>';
+  function row(l,v){return '<div class="kv"><span>'+l+'</span><b>'+(v==null||v===''?pend:E(T(v)))+'</b></div>'}
+  function rowH(l,h){return '<div class="kv"><span>'+l+'</span><b>'+h+'</b></div>'}
+  function blk(t,b){return '<div class="blk"><h4>'+t+'</h4>'+b+'</div>'}
+  var steps=r.tgt.map(function(t,i){return '<span class="step"><i>'+L((i+1)+'단계','Step '+(i+1))+'</i><b>'+(x.u==='pct'?t+'%':money(r.tgt$[i]))+'</b></span>'}).join('<span class="arr">→</span>')+'<span class="arr">→</span><span class="step on"><i>'+L('펀딩','Funded')+'</i><b>'+E(T(x.split)||'✓')+'</b></span>';
+  var st=x.st==='firm'?'<span class="badge">'+L('회사 공식 페이지','Firm\'s official page')+'</span>':x.st==='conflict'?'<span class="badge bad">'+L('출처끼리 다름','Sources disagree')+'</span>':'<span class="badge mid">'+L('리뷰 사이트 기준','From review sites')+'</span>';
+  var h='<div class="dh">'+tile(x,1)+'<div><h3>'+E(T(x.f))+'</h3><p>'+E(x.p)+' · '+E(L(KIND[x.k][0],KIND[x.k][1]))+'</p></div><button class="x" data-close aria-label="Close">✕</button></div>'+
+   '<div class="szs">'+x.sizes.map(function(v){return '<button class="chip'+(v===s?' on':'')+'" data-dsz="'+v+'">'+sizeLab(v)+'</button>'}).join('')+'</div>'+
+   '<div class="pbig"><b>'+E(pr||'–')+'</b><span>'+(pr?(x.pm?L('매달 · 정가','monthly · list price'):L('1회 · 정가','one-time · list price')):L('이 크기 가격은 확인 중','price for this size not confirmed'))+'</span></div><div class="steps">'+steps+'</div>';
+  h+=blk(L('손실 규칙','Loss rules'),rowH(L('일일 손실','Daily loss'),fv(x,x.u==='pct'?r.dl:r.dl$,r.dl$)+(x.u==='pct'&&r.dl$!=null?' <span style="color:var(--mute)">('+money(r.dl$)+')</span>':''))+(x.dlb?row(L('일일 기준','Daily basis'),x.dlb):'')+
+    rowH(L('최대 손실','Max loss'),fv(x,x.u==='pct'?r.ml:r.ml$,r.ml$)+' · '+(r.mx==='trail'?L('추적 (최고점 따라 올라감)','Trailing (follows the high)'):L('고정 (시작 잔고 기준)','Static (from start balance)')))+
+    row(L('1회 최대 위험','Max risk per trade'),d.risk)+row(L('일관성 규칙','Consistency rule'),x.cons)+row(L('최소 거래일','Min. trading days'),r.days?r.days+L('일',' days'):L('없음','None'))+row(L('기간','Time limit'),d.tl));
+  h+=blk(L('출금','Payouts'),row(L('수익 배분','Profit split'),x.split)+row(L('첫 출금','First payout'),d.pay1)+row(L('출금 주기','Frequency'),d.payf)+row(L('출금 한도','Payout cap'),d.cap)+row(L('참가비 환불','Fee refund'),d.ref));
+  h+=blk(L('매매 규칙','Trading rules'),row(L('뉴스 매매','News trading'),x.news)+row(L('주말·밤샘 보유','Weekend & overnight'),d.wk)+row(L('EA (자동매매)','EAs'),d.ea)+row(L('레버리지','Leverage'),d.lev)+row(L('플랫폼','Platforms'),x.plat)+row(L('종목','Instruments'),d.ins));
+  if((d.ex||[]).length||x.note)h+=blk(L('알아 둘 점','Good to know'),(d.ex||[]).map(function(e){return '<p class="li">'+E(T(e))+'</p>'}).join('')+(x.note?'<p class="li">'+E(T(x.note))+'</p>':''));
+  h+=blk(L('신뢰','Trust'),'<p style="margin:2px 0 6px">'+st+'</p>'+((x.sig||[]).length?x.sig.map(function(g){return '<p class="sig '+g.t+'">'+(g.t==='warn'?'⚠ ':g.t==='good'?'✓ ':'')+E(L(g.ko,g.en))+'</p>'}).join(''):'<p class="small" style="margin:0 0 8px">'+L('출금 거절·규제 경고 보도를 찾지 못했어요.','No reports of payout refusals or regulator warnings found.')+'</p>')+'<p style="margin:6px 0 8px;font-size:.88rem"><a href="https://www.trustpilot.com/review/'+E(x.dom)+'" target="_blank" rel="noopener">'+L('Trustpilot 리뷰 보기','Read Trustpilot reviews')+' ↗</a></p>');
+  h+='<div class="acts"><a class="btn ghost" href="'+E(x.src)+'" target="_blank" rel="noopener">'+L('공식 규칙 원문','Official rules')+' ↗</a><a class="btn" href="https://'+E(x.dom)+'" target="_blank" rel="noopener">'+L('공식 사이트에서 구매','Buy on official site')+' ↗</a></div>'+
+   '<p class="small">'+L('제휴 링크 아님 · 공식 사이트로 바로 가요. 확인 ','Not an affiliate link · goes straight to the firm. Checked ')+E(D.chk)+'. '+L('"확인 중"은 공식 페이지에서 아직 못 찾은 칸이에요.','"Not confirmed" means we haven\'t found it on the official page yet.')+'</p>';
+  document.getElementById('sheet').innerHTML=h;var g=document.getElementById('dlg');if(!g.classList.contains('on')){g.classList.add('on');document.body.style.overflow='hidden';document.getElementById('sheet').scrollTop=0}
+  if(!keep&&location.hash!=='#'+id)history.pushState(null,'','#'+id)}
+function close(){OPEN=null;DSZ=0;document.getElementById('dlg').classList.remove('on');document.body.style.overflow='';if(location.hash)history.pushState(null,'',location.pathname+location.search)}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-k],[data-ph],[data-sz],[data-o],[data-dsz],[data-close]');
+  if(!t){if(e.target.id==='dlg')close();return}var d=t.dataset;
+  if(d.k!=null)S.k=d.k;else if(d.ph!=null)S.ph=d.ph;else if(d.sz!=null)S.sz=+d.sz;else if(d.o){DSZ=0;detail(d.o);return}else if(d.dsz){DSZ=+d.dsz;detail(OPEN,true);return}else if(t.hasAttribute('data-close')){close();return}
+  save();render()});
+document.getElementById('sort').addEventListener('change',function(e){S.sort=e.target.value;save();render()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&OPEN)close()});
+addEventListener('popstate',function(){var id=location.hash.slice(1);if(id)detail(id,true);else if(OPEN){OPEN=null;DSZ=0;document.getElementById('dlg').classList.remove('on');document.body.style.overflow=''}});
+function save(){try{localStorage.setItem('fvPropSite',JSON.stringify(S))}catch(_){}}
+try{var o=JSON.parse(localStorage.getItem('fvPropSite')||'null');if(o)for(var k in S)if(o[k]!=null)S[k]=o[k]}catch(_){}
+var b=document.getElementById('langBtn');function setL(l){LANG=l;document.documentElement.lang=l;b.textContent=l==='ko'?'English':'한국어';try{localStorage.setItem('fvLang',l)}catch(_){}
+  document.querySelectorAll('[data-t]').forEach(function(n){var p=n.dataset.t.split('|');n.textContent=l==='ko'?p[1]:p[0]});document.title=L('프롭 챌린지 비교 — Fillview','Prop firm challenges compared — Fillview');if(D)render()}
+var c=null;try{c=localStorage.getItem('fvLang')}catch(_){}c=c?(c==='ko'?'ko':'en'):(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(z==='Asia/Seoul'||String(navigator.language||'').toLowerCase().indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();
+b.onclick=function(){setL(LANG==='ko'?'en':'ko')};setL(c);
+fetch('prop-firms.json?v=20261214').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했어요. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
+})();
+</script>
+<script src="glass.js?v=bfc1a035" defer></script>
+</body></html>
