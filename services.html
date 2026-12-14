@@ -124,7 +124,7 @@ html{color-scheme:dark}
 header{border-bottom-color:transparent!important}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap"><link rel="stylesheet" href="glass.css?v=afe652c4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap"><link rel="stylesheet" href="glass.css?v=70468817">
 </head>
 <body>
 <header id="hdr"><div class="wrap nav">
@@ -132,109 +132,57 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #fff
   <nav><a href="index.html" data-ko="홈">Home</a><a href="services.html" class=on data-ko="서비스">Services</a><a href="about.html" data-ko="회사 소개">About</a><a href="contact.html" data-ko="연락처">Contact</a></nav>
   <span class="grow"></span>
   <button class="lang" id="langBtn" aria-label="Language">한국어</button>
-  <a class="btn" href="https://e91per.github.io/fillview/" data-ko="앱 열기">Open app</a>
+  <a class="btn" href="https://app.fillview.trade" data-ko="앱 열기">Open app</a>
   <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
 </div></header>
 <main>
 <div class="wrap phead">
   <h1 data-ko="서비스">Services</h1>
-  <p class="lead" data-ko="Fillview는 Fillview 터미널과 Fillog 매매일지 두 제품으로 이루어져 있어요. 둘 다 브라우저에서 바로 열리고, 설치나 회원가입이 필요 없어요.">Fillview has two products: the Fillview terminal and the Fillog trading journal. Both open right in the browser, with nothing to install and no sign-up.</p>
+  <p class="lead" data-ko="Fillview는 프롭 트레이더를 위한 플랫폼입니다. 사기 전에는 챌린지를 같은 기준으로 비교하고, 산 다음에는 앱으로 매일 계좌를 지킵니다.">Fillview is a platform for prop traders. Compare challenges on the same terms before you buy, then protect your accounts every day with the app.</p>
 </div>
-<section id="product"><div class="wrap">
-  <h2 data-ko="트레이딩에 필요한 걸 한 곳에">Everything a trader checks, in one place</h2>
-  <p class="sub" data-ko="탭을 열 개씩 띄우지 않아도 돼요. 차트를 중심에 두고 필요한 정보만 옆에서 꺼내 봐요.">No more ten open tabs. The chart stays at the center and everything else slides in beside it.</p>
-  <div class="grid">
-    <div class="card"><span class="num">01</span><h3 data-ko="실시간 포지션">Live positions</h3><p data-ko="바이낸스·바이빗·OKX·비트겟·하이퍼리퀴드·Aster·Lighter·cTrader의 열린 포지션을 한 목록과 차트 위 선으로 보여 줘요. 연결은 읽기 전용이라 주문은 하지 않아요.">Open positions from Binance, Bybit, OKX, Bitget, Hyperliquid, Aster, Lighter and cTrader in one list and as lines on the chart. Connections are read-only; Fillview never places orders.</p></div>
-    <div class="card"><span class="num">02</span><h3 data-ko="자동 매매일지">Automatic journal</h3><p data-ko="포지션이 0으로 돌아오면 체결을 하나의 매매로 묶어 일지(Fillog)에 저장해요. 진입·추가·청산 지점이 차트에 그대로 표시돼요.">When a position goes back to zero, its fills are grouped into one trade and saved to the journal (Fillog). Entries, adds and exits are drawn right on the chart.</p></div>
-    <div class="card"><span class="num">03</span><h3 data-ko="여러 거래소 스크리너">Multi-venue screener</h3><p data-ko="CEX와 DEX를 합쳐 오늘 상승률, 거래대금, 펀딩비, 미결제약정, 롱숏 비율을 한 번에 비교해요.">Today's gainers, volume, funding, open interest and long/short ratios combined across CEX and DEX venues.</p></div>
-    <div class="card"><span class="num">04</span><h3 data-ko="리스크 도구">Risk tools</h3><p data-ko="손익·평단 계산기, 일일 손실 한도와 연속 손실 경고(틸트), 매매원칙 체크로 계좌를 지켜요.">P&amp;L and average-price calculators, daily-loss and losing-streak (tilt) warnings, and a rules checklist before each entry.</p></div>
-    <div class="card"><span class="num">05</span><h3 data-ko="알림 · 경제 일정">Alerts and calendar</h3><p data-ko="가격, 펀딩, 미결제약정, 청산가 근접 알림과 FOMC·CPI 같은 주요 일정을 차트 위에 표시해요.">Price, funding, open-interest and near-liquidation alerts, plus FOMC, CPI and other key releases marked on the chart.</p></div>
-    <div class="card"><span class="num">06</span><h3 data-ko="리플레이 · 공유 카드">Replay and share cards</h3><p data-ko="지난 매매를 봉 단위로 다시 재생해 복기하고, 결과를 깔끔한 이미지 카드로 저장해요.">Replay past trades bar by bar to review them, and export results as clean image cards.</p></div>
-  </div>
-</div></section>
-
-
-<section><div class="wrap split">
-  <div>
-    <h2 data-ko="CEX와 DEX를 한 번에 보는 스크리너">One screener for CEX and DEX</h2>
-    <p class="sub" data-ko="하루 기준은 UTC 0시예요. 거래소마다 다른 펀딩 주기도 8시간 기준으로 맞춰서 비교해요.">The trading day starts at UTC 00:00, and funding with different intervals is normalized to 8 hours so venues compare fairly.</p>
-    <ul class="check">
-      <li data-ko="CEX·DEX 오늘 상승 상위, 7일 상승 상위">Top gainers today and over 7 days, CEX and DEX</li>
-      <li data-ko="전 거래소 합산 거래대금 상위 20">Top 20 by combined volume across venues</li>
-      <li data-ko="펀딩비 높은·낮은 순, 거래소 간 펀딩 차이">Highest and lowest funding, and funding gaps between venues</li>
-      <li data-ko="합산 미결제약정, 거래소별 비중, 롱숏 비율">Combined open interest, share by venue, long/short ratios</li>
-    </ul>
-    <div class="venues"><span>Binance</span><span>Bybit</span><span>OKX</span><span>Bitget</span><span>Hyperliquid</span><span>Aster</span><span>Lighter</span></div>
-  </div>
-  <div class="shot"><img src="desk-screen-en.webp" data-ko-src="desk-screen-ko.webp" width="1600" height="955" alt="Fillview screener" loading="lazy"></div>
-</div></section>
-
-<section id="journal"><div class="wrap split rev">
-  <div class="shot"><img src="desk-log-en.webp" data-ko-src="desk-log-ko.webp" width="1600" height="955" alt="Fillog trading journal dashboard" loading="lazy"></div>
-  <div>
-    <h2 data-ko="Fillog: 차트 안에 들어간 매매일지">Fillog: a journal built into the chart</h2>
-    <p class="sub" data-ko="거래소 API로 자동으로 기록하거나, 캡처와 AI 정리 또는 MT5 보고서 파일로 직접 올릴 수 있어요.">Record trades automatically through exchange APIs, or upload them yourself from screenshots, AI-formatted text or MT5 report files.</p>
-    <ul class="check">
-      <li data-ko="잔고 추이, 낙폭, 승률, 손익비 대시보드">Equity curve, drawdown, win rate and profit factor</li>
-      <li data-ko="캘린더와 날짜별 일지, 매매원칙 체크">Calendar, daily notes and rule checks</li>
-      <li data-ko="프랍 트레이딩 단계별 로드맵">Roadmap for prop-firm challenge phases</li>
-      <li data-ko="기록은 기기 안에 저장 · 백업 파일 지원">Data stays on your device, with backup files</li>
-    </ul>
-  </div>
-</div></section>
-
 <section><div class="wrap">
-  <h2 data-ko="폰에서도 그대로">Made for your phone, too</h2>
-  <p class="sub" data-ko="설치 없이 브라우저에서 열고, 홈 화면에 추가하면 앱처럼 써요. 접는 폰 화면에도 맞춰져 있어요.">Open it in the browser with nothing to install, or add it to your home screen and use it like an app. Foldable screens are supported.</p>
-  <div class="phones">
-    <div class="shot"><img src="mob-home-en.webp" data-ko-src="mob-home-ko.webp" width="760" height="1623" alt="Fillview on mobile" loading="lazy"></div>
-    <div class="shot"><img src="mob-pos-en.webp" data-ko-src="mob-pos-ko.webp" width="760" height="1623" alt="Live positions on mobile" loading="lazy"></div>
-  </div>
+  <h2 data-ko="프롭 트레이딩이란?">What is prop trading?</h2>
+  <p class="sub" data-ko="참가비를 내고 평가(챌린지)를 통과하면 회사 자금 계좌로 매매하고, 번 수익의 대부분(보통 80~90%)을 받습니다. 펀딩 계좌는 대부분 모의 자금으로 운영됩니다. 대부분은 평가에서 떨어지니 참가비는 잃어도 되는 돈으로만 쓰세요.">Pay a fee and pass an evaluation (the challenge), then trade a funded account and keep most of the profit, usually 80–90%. Funded accounts mostly run on simulated funds. Most traders fail the evaluation, so only spend fees you can afford to lose.</p>
 </div></section>
-
+<section id="compare"><div class="wrap">
+  <h2 data-ko="사기 전: 프롭 비교">Before you buy: compare prop firms</h2>
+  <p class="sub" data-ko="가격·일일 손실·최대 손실·수익 배분·출금을 같은 기준으로 비교합니다. 출금 문제가 보도된 회사는 목록에서 뺍니다.">Price, daily and max loss, profit split and payouts on the same terms. Firms with reported payout problems are left out.</p>
+  <div class="grid"><div class="card"><h3 data-ko="공식 규칙만">Official rules only</h3><p data-ko="숫자는 회사 공식 페이지에서 직접 확인합니다. 못 찾은 칸은 지어내지 않고 &quot;확인 중&quot;으로 둡니다.">Every number is checked on the firm's own page. Anything we can't find stays "Not confirmed" instead of a guess.</p></div><div class="card"><h3 data-ko="규칙을 그림으로">Rules as pictures</h3><p data-ko="탈락선·하루 바닥·목표를 막대 하나로, 되는 것·안 되는 것을 아이콘으로 보여 줍니다.">Fail line, daily floor and target on one bar; what is allowed as icons.</p></div><div class="card"><h3 data-ko="신뢰 지수">Trust index</h3><p data-ko="운영 기간·경고·출금 증거·규칙 출처·공개 정도로 100점 만점 점수를 매깁니다. Trustpilot 점수가 아닙니다.">We score each firm out of 100 on years running, warnings, payout proof, rule sources and disclosure. It is not a Trustpilot score.</p></div></div>
+  <div class="cta" style="justify-content:flex-start;margin-top:14px"><a class="btn" href="prop.html" data-ko="프롭 비교 보기">Compare prop firms</a></div>
+</div></section>
+<section id="product"><div class="wrap split">
+  <div><h2 data-ko="산 다음: 내 계좌 앱">After you buy: your account app</h2><p class="sub" data-ko="앱을 열면 내 프롭 계좌가 먼저 나옵니다. 설치 없이 브라우저에서 열리고, 홈 화면에 추가하면 앱처럼 씁니다.">The app opens on your prop account. It runs in the browser with nothing to install, or add it to your home screen and use it like an app.</p><div class="grid g2"><div class="card"><span class="num">01</span><h3 data-ko="오늘 남은 한도">Today's room</h3><p data-ko="계좌 자산과 회사 규칙으로 오늘 더 잃어도 되는 금액을 크게 보여 줍니다.">Your equity and the firm's rules turn into one big number: how much you can still lose today.</p></div><div class="card"><span class="num">02</span><h3 data-ko="되는 것 · 안 되는 것">Allowed · not allowed</h3><p data-ko="뉴스·주말·EA·카피·헤징·기간을 초록·노랑·빨강 아이콘으로 한눈에 보여 줍니다.">News, weekends, EAs, copying, hedging and deadlines as green, yellow and red icons.</p></div><div class="card"><span class="num">03</span><h3 data-ko="내 시간 기준 초기화">Reset in your time</h3><p data-ko="일일 한도가 다시 채워지는 시각을 내 시간대로 보여 줍니다.">See when the daily limit resets, in your own time zone.</p></div><div class="card"><span class="num">04</span><h3 data-ko="계좌 여러 개">Several accounts</h3><p data-ko="계좌마다 남은 한도를 한 화면에서 비교하고, 회사별 계좌 한도와 카피 규칙도 확인합니다.">Compare the room left on every account on one screen, with each firm's account caps and copy rules.</p></div><div class="card"><span class="num">05</span><h3 data-ko="매매 기록">Trade journal</h3><p data-ko="cTrader를 연결하거나 MT5 파일을 올리면 Fillog 매매일지에 기록됩니다.">Connect cTrader or upload an MT5 file and your trades land in the Fillog journal.</p></div><div class="card"><span class="num">06</span><h3 data-ko="프롭 종목 차트">Prop instrument charts</h3><p data-ko="금·은·나스닥·원유 같은 프롭 종목을 모아 둔 트레이딩뷰 고급 차트입니다.">TradingView Advanced Charts with prop instruments like gold, silver, the Nasdaq and oil grouped together.</p></div></div></div>
+  <div class="phones"><div class="shot"><img src="mob-acct-en.webp?v=1" data-ko-src="mob-acct-ko.webp?v=1" width="780" height="1688" alt="Fillview app" loading="lazy"></div></div>
+</div></section>
 <section><div class="wrap">
   <h2 data-ko="보안과 데이터">Security and your data</h2>
-  <p class="sub" data-ko="Fillview는 돈을 움직일 수 없게 설계했어요.">Fillview is designed so it can't move your money.</p>
+  <p class="sub" data-ko="Fillview는 돈을 움직일 수 없게 설계했습니다.">Fillview is designed so it can't move your money.</p>
   <div class="grid">
-    <div class="card"><h3 data-ko="읽기 전용 연결">Read-only connections</h3><p data-ko="거래·출금 권한이 있는 API 키는 연결을 거절해요(확인 가능한 거래소). DEX는 지갑 주소만 받아요.">API keys with trading or withdrawal permission are refused where it can be checked. DEX accounts need only a wallet address.</p></div>
-    <div class="card"><h3 data-ko="키는 기기 안에">Keys stay on your device</h3><p data-ko="API 키는 브라우저 안에서 암호화해 저장하고, 요청 서명도 기기에서 해요. 서버에 키를 저장하지 않아요.">API keys are encrypted inside your browser and requests are signed on your device. Keys are never stored on a server.</p></div>
-    <div class="card"><h3 data-ko="기록도 기기 안에">Your records, your device</h3><p data-ko="매매일지와 설정은 브라우저 저장소에 있어요. 원할 때 백업 파일로 내보낼 수 있어요.">Journal entries and settings live in browser storage. Export a backup file whenever you like.</p></div>
+    <div class="card"><h3 data-ko="읽기 전용 연결">Read-only connections</h3><p data-ko="거래·출금 권한이 있는 API 키는 연결을 거절합니다(확인 가능한 거래소). DEX는 지갑 주소만 받습니다.">API keys with trading or withdrawal permission are refused where it can be checked. DEX accounts need only a wallet address.</p></div>
+    <div class="card"><h3 data-ko="키는 기기 안에">Keys stay on your device</h3><p data-ko="API 키는 브라우저 안에서 암호화해 저장하고, 요청 서명도 기기에서 합니다. 서버에 키를 저장하지 않습니다.">API keys are encrypted inside your browser and requests are signed on your device. Keys are never stored on a server.</p></div>
+    <div class="card"><h3 data-ko="기록도 기기 안에">Your records, your device</h3><p data-ko="매매일지와 설정은 브라우저 저장소에 있습니다. 원할 때 백업 파일로 내보낼 수 있습니다.">Journal entries and settings live in browser storage. Export a backup file whenever you like.</p></div>
   </div>
 </div></section>
-
 <section id="pricing"><div class="wrap">
   <h2 data-ko="요금">Pricing</h2>
-  <p class="sub" data-ko="차트는 가입 없이 무료예요. Pro는 텔레그램으로 로그인하면 3일 동안 무료로 써 볼 수 있어요.">Charts are free with no sign-up. Pro comes with a free 3-day trial when you sign in with Telegram.</p>
+  <p class="sub" data-ko="차트는 가입 없이 무료입니다. Pro는 텔레그램으로 로그인하면 3일 동안 무료로 써 볼 수 있습니다.">Charts are free with no sign-up. Pro comes with a free 3-day trial when you sign in with Telegram.</p>
   <div class="price">
     <div class="card"><span class="badge" data-ko="가입 없음">No sign-up</span><div class="big" data-ko="무료">Free</div>
       <ul class="check"><li data-ko="트레이딩뷰 고급 차트 · 지표 100여 개">TradingView Advanced Charts · 100+ indicators</li><li data-ko="차트 위 경제 일정">Economic calendar on the chart</li><li data-ko="손익 · 평단 계산기">P&amp;L and average-price calculator</li></ul></div>
     <div class="card"><span class="badge" data-ko="3일 무료 체험">3-day free trial</span><div class="big">Pro</div>
-      <ul class="check"><li data-ko="거래소 연결과 실시간 포지션">Exchange connection and live positions</li><li data-ko="Fillog 매매일지 자동 기록">Fillog journal with auto-recording</li><li data-ko="알림 · 닮은 꼴 · 스크리너 · 호가창 · 뉴스">Alerts, similar setups, screener, order book, news</li><li data-ko="내 파인 스크립트 지표 · 표는 카드로">Your own Pine Script indicators, tables as cards</li><li data-ko="체험 뒤 월 $8.9 (텔레그램 스타 450개 · 곧 열려요)">Then $8.9/month in Telegram Stars (opening soon)</li></ul></div>
+      <ul class="check"><li data-ko="거래소 연결과 실시간 포지션">Exchange connection and live positions</li><li data-ko="Fillog 매매일지 자동 기록">Fillog journal with auto-recording</li><li data-ko="알림 · 닮은 꼴 · 스크리너 · 호가창 · 뉴스">Alerts, similar setups, screener, order book, news</li><li data-ko="내 파인 스크립트 지표 · 표는 카드로">Your own Pine Script indicators, tables as cards</li><li data-ko="체험 뒤 월 $8.9 (텔레그램 스타 450개 · 곧 열립니다)">Then $8.9/month in Telegram Stars (opening soon)</li></ul></div>
   </div>
 </div></section>
-
-
 <section><div class="wrap">
-  <h2 data-ko="지원하는 거래소와 플랫폼">Supported venues and platforms</h2>
-  <p class="sub" data-ko="포지션 보기와 자동 기록은 읽기 전용으로 연결해요. 주문 기능은 없어요.">Positions and automatic journaling use read-only connections. There is no order execution.</p>
+  <h2 data-ko="지원하는 플랫폼">Supported platforms</h2>
+  <p class="sub" data-ko="계좌 보기와 자동 기록은 읽기 전용으로 연결합니다. 주문 기능은 없습니다.">Account views and automatic journaling use read-only connections. There is no order execution.</p>
   <div class="grid">
-    <div class="card"><h3 data-ko="중앙화 거래소 (CEX)">Centralized exchanges</h3><p>Binance · Bybit · OKX · Bitget</p></div>
-    <div class="card"><h3 data-ko="탈중앙화 거래소 (DEX)">Decentralized exchanges</h3><p>Hyperliquid · Aster · Lighter</p></div>
-    <div class="card"><h3 data-ko="FX · CFD 플랫폼">FX and CFD platforms</h3><p data-ko="cTrader (Open API, 보기 전용 로그인) · MT5 보고서 파일 가져오기">cTrader (Open API, view-only sign-in) · MT5 report file import</p></div>
-  </div>
-</div></section>
-<section><div class="wrap two">
-  <div>
-    <h2 data-ko="누구를 위한 서비스인가요">Who it's for</h2>
-    <p class="sub" data-ko="여러 거래소에서 선물을 거래하는 개인 트레이더, 그리고 프랍 트레이딩 챌린지를 하는 트레이더를 위해 만들었어요.">Individual traders who trade futures across several exchanges, and traders working through prop-firm challenges.</p>
-  </div>
-  <div class="list">
-    <div class="card"><h3 data-ko="여러 거래소를 쓰는 트레이더">Multi-exchange traders</h3><p data-ko="흩어진 포지션과 손익을 한 화면에서 확인해요.">See scattered positions and P&amp;L on one screen.</p></div>
-    <div class="card"><h3 data-ko="기록하며 성장하는 트레이더">Traders who review</h3><p data-ko="매매가 자동으로 일지에 남아 복기 시간이 줄어요.">Trades land in the journal automatically, so review takes less time.</p></div>
+    <div class="card"><h3 data-ko="프롭 플랫폼">Prop platforms</h3><p data-ko="cTrader (Open API, 보기 전용 로그인) · MT5 보고서 파일 가져오기">cTrader (Open API, view-only sign-in) · MT5 report file import</p></div>
+    <div class="card"><h3 data-ko="코인 거래소 · 지갑">Crypto exchanges · wallets</h3><p>Binance · Bybit · OKX · Bitget · Hyperliquid · Aster · Lighter</p></div>
   </div>
 </div></section>
 <section><div class="wrap"><div class="cta" style="justify-content:flex-start">
-  <a class="btn" href="https://e91per.github.io/fillview/" data-ko="앱 열기">Open app</a><a class="btn ghost" href="contact.html" data-ko="문의하기">Contact us</a>
+  <a class="btn" href="https://app.fillview.trade" data-ko="앱 열기">Open app</a><a class="btn ghost" href="contact.html" data-ko="문의하기">Contact us</a>
 </div></div></section>
 </main>
 <footer><div class="wrap">
@@ -269,6 +217,6 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #fff
 </script>
 <script>document.getElementById("menuBtn").addEventListener("click",function(){document.getElementById("hdr").classList.toggle("open")});</script>
 
-<script src="pages.js?v=0cbffd45"></script><script src="glass.js?v=bfc1a035" defer></script>
+<script src="pages.js?v=3916c7d3"></script><script src="glass.js?v=bfc1a035" defer></script>
 </body>
 </html>
