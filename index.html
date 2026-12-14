@@ -4,7 +4,7 @@
 <link rel="icon" href="favicon.png?v=3"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:title" content="Fillview — See it. Log it. Learn it."><meta property="og:description" content="Free crypto chart terminal with your trades on the chart, live positions across exchanges and an automatic trading journal."><meta property="og:image" content="https://fillview.trade/desk-pos-en.webp?v=6">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="site.css?v=aca13584">
+<link rel="stylesheet" href="site.css?v=47c8b20d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap"><link rel="stylesheet" href="glass.css?v=1aa13ce5">
 </head><body data-page="home">
 <header><div class="wrap nav"><a class="logo" href="index.html">Fillview<i>_</i></a>
@@ -13,7 +13,21 @@
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="zh">简体中文</option><option value="es">Español</option><option value="pt">Português</option></select>
 <a class="btn sm" href="https://app.fillview.trade"><span data-t="nav.open">Open app</span></a></div></header>
 <main>
-<section class="hero"><div class="wrap">
+<section class="phero"><div class="wrap pgrid">
+ <div><p class="eyebrow"><span data-t="pr.tag">Prop firm comparison + account tracker</span></p>
+ <h1><span data-t="pr.h">Compare prop challenges by the rules</span></h1>
+ <p class="lead"><span data-t="pr.p">Price, daily and max loss, profit split and payouts side by side. Rules come from each firm's official page, and firms with reported payout problems are left out.</span></p>
+ <div class="ctas"><a class="btn" href="prop.html"><span data-t="pr.c1">Compare prop firms</span></a><a class="btn ghost" href="prop.html#start"><span data-t="pr.c2">New to props?</span></a></div>
+ <div class="pstats" id="pstats"></div></div>
+ <div class="pacct" aria-hidden="true"><p class="pex"><span data-t="pr.ex">Example · $100K 2-step challenge</span></p>
+  <span class="pl"><span data-t="pr.left">You can still lose today</span></span><b class="pbign">$3,760</b>
+  <div class="pbar"><div class="ptr"><i class="r" style="width:12%"></i><i class="y" style="width:24%"></i><i class="g" style="flex:1"></i></div><b class="pnow" style="left:52%"></b></div>
+  <div class="plg"><span><b class="r"><span data-t="pr.fail">Fail</span></b>$90,000</span><span><b class="y"><span data-t="pr.floor">Daily floor</span></b>$100,000</span><span><b class="a"><span data-t="pr.now">Now</span></b>$103,760</span><span class="e"><b><span data-t="pr.tgt">Target</span></b>$110,000</span></div>
+ </div></div>
+ <div class="wrap"><div class="ptoph"><h2 class="sec"><span data-t="pr.top">Highest trust index</span></h2><a href="prop.html"><span data-t="pr.all">See all plans →</span></a></div><p class="mute small"><span data-t="pr.topn">Our own score out of 100 · not a Trustpilot score</span></p><div class="ptop" id="ptop"></div>
+ <div class="papp"><div><h2><span data-t="app.h">After you buy, use the Fillview app</span></h2><p><span data-t="app.p">The app opens on your prop account: how much you can still lose today, where you stand between the fail line and the target, what is allowed, and when the daily limit resets in your time. Several accounts fit on one screen.</span></p><div class="ctas"><a class="btn" href="https://app.fillview.trade"><span data-t="app.cta">Open the app</span></a><a class="btn ghost" href="#app"><span data-t="app.more">More app features</span></a></div></div><img src="mob-acct-en.webp?v=1" data-ko-src="mob-acct-ko.webp?v=1" width="780" height="1688" alt="Fillview app" loading="lazy"></div></div>
+</section>
+<section class="hero" id="app"><div class="wrap">
   <p class="eyebrow"><span data-t="hero.tag">Crypto chart terminal + trading journal</span></p>
   <h1><span data-t="hero.sub">See it. Log it. Learn it.</span></h1>
   <p class="lead"><span data-t="hero.p">TradingView-grade charts with 100+ indicators, your positions across exchanges, and a journal that fills itself. Your own trades, drawn right on the chart.</span></p>
@@ -81,5 +95,19 @@
 <footer><div class="wrap"><div class="frow"><a class="logo" href="index.html">Fillview<i>_</i></a><span class="grow"></span>
 <a href="prop.html"><span data-t="nav.prop">Prop firms</span></a><a href="terms.html"><span data-t="foot.terms">Terms</span></a><a href="privacy.html"><span data-t="foot.privacy">Privacy</span></a><a href="contact.html"><span data-t="foot.contact">Contact</span></a></div>
 <p class="mute small"><span data-t="foot.disc">Not investment advice. Trading crypto derivatives carries a high risk of loss.</span></p><p class="mute small">© 2026 FillView · fillview.trade</p></div></footer>
-<script src="site.js?v=894e1af4"></script><script src="glass.js?v=bfc1a035" defer></script>
+<script src="site.js?v=ead05ec7"></script><script src="glass.js?v=bfc1a035" defer></script>
+<script>
+(function(){var W={firms:['Firms','회사','公司','Firmas','Mesas'],plans:['Plans','상품','产品','Planes','Planos'],rm:['Firms removed','뺀 회사','已排除','Firmas excluidas','Mesas excluídas'],chk:['Last checked','마지막 확인','最后检查','Última revisión','Última verificação'],tr:['Trust','신뢰','信任','Confianza','Confiança'],once:['one-time','1회','一次性','pago único','pagamento único'],mo:['monthly','매달','每月','mensual','mensal']},LS=['en','ko','zh','es','pt'],D=null;
+function li(){var i=LS.indexOf(document.documentElement.lang);return i<0?0:i}
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function T(v){return v&&typeof v==='object'?(li()===1?v.ko:v.en):(v||'')}
+function draw(){if(!D)return;var i=li(),lv=D.firms.filter(function(x){return!x.x}),f={},rm={};lv.forEach(function(x){f[T(x.f)]=1});D.firms.filter(function(x){return x.x}).forEach(function(x){rm[T(x.f)]=1});
+ document.getElementById('pstats').innerHTML=[[Object.keys(f).length,W.firms],[lv.length,W.plans],[Object.keys(rm).length,W.rm],[D.chk,W.chk]].map(function(a){return '<div><b>'+E(a[0])+'</b><span>'+a[1][i]+'</span></div>'}).join('');
+ var seen={},top=lv.map(function(x){return{x:x,t:((D.trust||{})[x.id]||{n:0}).n}}).sort(function(a,b){return b.t-a.t}).filter(function(o){var k=T(o.x.f);if(seen[k])return false;seen[k]=1;return true}).slice(0,6);
+ document.getElementById('ptop').innerHTML=top.map(function(o){var x=o.x,s=x.u==='pct'?(x.sizes.indexOf(100000)>=0?100000:x.sizes[x.sizes.length-1]):(x.sizes.indexOf(50000)>=0?50000:x.sizes[0]),pr=(x.price||{})[s]||'–';
+  return '<a class="pcard" href="prop.html#'+E(x.id)+'"><span class="pt"><b class="'+(o.t>=75?'hi':o.t>=55?'mid':'lo')+'">'+o.t+'</b><i>'+W.tr[i]+'</i></span><span class="pn"><b>'+E(T(x.f))+'</b><i>'+E(x.p)+' · $'+(s>=1000?s/1000+'K':s)+'</i></span><span class="pp"><b>'+E(pr)+'</b><i>'+(pr==='–'?'':(x.pm?W.mo[i]:W.once[i]))+'</i></span></a>'}).join('')}
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+fetch('prop-firms.json?v=20261214e').then(function(r){return r.json()}).then(function(j){D=j;draw()}).catch(function(){});
+})();
+</script>
 </body></html>

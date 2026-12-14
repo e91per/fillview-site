@@ -72,9 +72,32 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font
 .small{font-size:.76rem;color:var(--mute);margin:10px 0 0}
 .badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 9px;background:#1d2a12;color:var(--acc)}.badge.mid{background:#232323;color:#BDBDBD}.badge.bad{background:rgba(217,71,95,.15);color:#F28A9C}
 .szs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:14px}
+.pnav{display:none;gap:16px}@media (min-width:760px){.pnav{display:flex}}.pnav a:hover,.pnapp:hover{color:#fff}
+.glance{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.glance h4{margin:0 0 8px;font-size:.92rem;display:flex;justify-content:space-between;gap:8px}.glance h4 span{font-size:.72rem;color:var(--mute);font-weight:500}
+.gsub{font-size:.76rem;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.abar{position:relative;height:28px}.atr{position:absolute;inset:6px 0;display:flex;border-radius:8px;overflow:hidden}.atr i{display:block;height:100%}
+.atr .r{background:#4a1a22}.atr .y{background:#4a3a12}.atr .g{background:#1d2a12}
+.anow{position:absolute;top:0;width:4px;height:28px;border-radius:2px;background:var(--acc)}
+.alg{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;color:var(--mute);margin-top:4px}.alg span{display:flex;flex-direction:column}.alg .e{text-align:right}
+.alg b{font-size:.74rem;color:#fff}.alg b.r{color:#F28A9C}.alg b.y{color:#E9C46A}.alg b.a{color:var(--acc)}
+.aic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@media (min-width:600px){.aic{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.aic div{border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.72rem;text-align:center}
+.aic .ok{background:#12200f;color:#9BE3B2}.aic .cond{background:#2a2410;color:#F5D38A}.aic .no{background:#2e1218;color:#F28A9C}.aic .q{background:#1a1a1a;color:var(--mute)}
+.aday{position:relative;height:18px;border-radius:7px;background:#1d2a12}.aday i{position:absolute;top:0;width:3px;height:18px;background:var(--acc)}
+.adl{position:relative;height:16px;font-size:.7rem;color:var(--mute);margin-top:4px}.adl span{position:absolute;left:0;white-space:nowrap}.adl .e{left:auto;right:0}
+.gm{font-size:.74rem;color:var(--mute);margin:8px 0 0;line-height:1.5}.gp{font-size:.86rem;margin:4px 0;line-height:1.6}
+.gd{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:4px}.gd::-webkit-scrollbar{display:none}
+.gc{flex:none;width:min(320px,84vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.gc em{font-style:normal;font-size:.74rem;color:var(--acc);font-weight:700}.gc h3{margin:4px 0 10px;font-size:1.08rem;line-height:1.4}.gc p{font-size:.86rem;color:#D0D0D0;margin:0 0 6px;line-height:1.65}
+.gf{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;counter-reset:s}.gf li{counter-increment:s;position:relative;padding:6px 8px 6px 36px;background:#0c0c0c;border-radius:12px;font-size:.78rem;color:var(--mute)}
+.gf li:before{content:counter(s);position:absolute;left:8px;top:8px;width:20px;height:20px;border-radius:10px;background:#232323;color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:800}
+.gf li.on:before{background:var(--acc);color:#000}.gf b{display:block;color:#fff;font-size:.84rem}
+.gw{background:#2e1218;color:#F6B8C3;border-radius:12px;padding:8px 10px;font-size:.78rem;margin:8px 0 0}
+.gu{margin:0;padding-left:18px;font-size:.86rem;line-height:1.9;color:#D0D0D0}
 </style><link rel="stylesheet" href="glass.css?v=1aa13ce5">
 </head><body>
-<header><div class="wrap nav"><a class="logo" href="index.html">Fillview<i>_</i></a><span class="grow"></span><a class="nl" href="https://app.fillview.trade" data-t="Open app|앱 열기">Open app</a><button class="lang" id="langBtn">한국어</button></div></header>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fillview<i>_</i></a><span class="grow"></span><nav class="pnav"><a class="nl" href="#grid" data-t="Compare|비교">Compare</a><a class="nl" href="#start" data-t="New to props|처음이라면">New to props</a><a class="nl" href="index.html" data-t="App|앱 소개">App</a></nav><a class="nl pnapp" href="https://app.fillview.trade" data-t="Open app|앱 열기">Open app</a><button class="lang" id="langBtn">한국어</button></div></header>
 <main class="wrap">
 <section class="hero"><div class="hcol"><h1 id="h1"></h1><p id="sub"></p><div class="stats" id="stats"></div></div><svg class="art" viewBox="0 0 520 330" role="img" aria-label="Equity curve passing two challenge phases to a funded account">
 <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4F82A" stop-opacity=".35"/><stop offset="1" stop-color="#C4F82A" stop-opacity="0"/></linearGradient></defs>
@@ -92,7 +115,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font
 <g transform="translate(40 236)"><rect width="128" height="40" rx="12" fill="#141414" stroke="#232323"/><text x="12" y="17" font-size="9" fill="#8E8E8E">DAILY LOSS LEFT</text><text x="12" y="32" font-size="13" font-weight="800" fill="#25A750">$3,140</text></g>
 </svg></section>
 <div class="bar"><div class="row" id="fk"></div><div class="row" id="fp"></div><div class="row" id="fs"></div><div class="sortr"><span id="cnt"></span><select id="sort" aria-label="Sort"></select></div></div>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid" style="scroll-margin-top:200px"></div>
+<h2 class="sec" id="start" style="scroll-margin-top:80px"></h2><div class="gd" id="gd"></div>
 <h2 class="sec" id="howT"></h2><div class="how" id="how"></div>
 <h2 class="sec" id="exT"></h2><div class="ex" id="ex"></div>
 <div class="app"><div><h3 id="appT"></h3><p id="appP"></p></div><a class="btn" href="https://app.fillview.trade" id="appB"></a></div>
@@ -141,16 +165,43 @@ function render(){var lv=live(),firms={};lv.forEach(function(x){firms[T(x.f)]=1}
   document.getElementById('sort').innerHTML=[['trust',L('신뢰 지수 높은 순','Trust index: highest')],['price',L('가격 낮은 순','Price: low first')],['daily',L('일일 한도 넓은 순','Daily limit: widest')],['max',L('최대 손실 넓은 순','Max loss: widest')],['split',L('수익 배분 높은 순','Profit split: highest')],['pay',L('첫 출금 빠른 순','First payout: soonest')]].map(function(a){return '<option value="'+a[0]+'"'+(S.sort===a[0]?' selected':'')+'>'+E(a[1])+'</option>'}).join('');
   var R=rows();document.getElementById('cnt').textContent=L(R.length+'개 상품',R.length+' plans');
   document.getElementById('grid').innerHTML=R.length?R.map(card).join(''):'<p class="empty">'+L('조건에 맞는 상품이 없어요.','No plans match these filters.')+'</p>';
+  document.getElementById('start').textContent=L('처음이라면','New to props');document.getElementById('gd').innerHTML=GD.map(function(g,i){return '<article class="gc"><em>'+(i+1)+' / '+GD.length+'</em><h3>'+L(g[0][0],g[0][1])+'</h3>'+g[1]()+'</article>'}).join('');
   document.getElementById('howT').textContent=L('어떻게 고르고 빼나요','How we list and remove firms');
   document.getElementById('how').innerHTML=[[L('공식 규칙만','Official rules only'),L('숫자는 회사 공식 페이지에서 직접 확인해요. 못 찾은 칸은 지어내지 않고 "확인 중"으로 둬요.','Every number is checked on the firm\'s own page. Anything we can\'t find stays "Not confirmed" instead of a guess.')],[L('출금 문제 = 제외','Payout problems = out'),L('Trustpilot 경고·평점 삭제, 규제 기관 경고, 출금 거절·중단 보도가 있으면 목록에서 빼요.','A Trustpilot warning or removed rating, a regulator warning, or reported payout refusals or halts takes a firm off the list.')],[L('신뢰 지수','Trust index'),L('운영 기간 25 · 경고 없음 30 · 출금 증거 20 · 규칙 출처 15 · 규칙 공개 10. 우리가 확인한 사실로만 매기고, 모르는 칸은 0점이라 데이터가 적으면 낮게 나와요.','Years running 25 · no warnings 30 · payout proof 20 · rule source 15 · rules disclosed 10. Scored only from facts we checked; unknowns score 0, so thin data means a lower score.')],[L('순서는 정렬로만','Order = your sort'),L('제휴 링크가 생겨도 순서는 바뀌지 않고, 링크마다 "제휴 링크"라고 표시해요.','Affiliate links, when added, never change the order and are always labelled "Affiliate".')]].map(function(a){return '<div><b>'+E(a[0])+'</b><p>'+E(a[1])+'</p></div>'}).join('');
   var ex={};D.firms.filter(function(x){return x.x}).forEach(function(x){ex[T(x.f)]=x});
   document.getElementById('exT').textContent=L('뺀 회사','Firms we removed');
   document.getElementById('ex').innerHTML=Object.keys(ex).map(function(k){return '<div><b>'+E(k)+'</b><span>'+E(T(ex[k].x))+'</span></div>'}).join('');
   document.getElementById('appT').textContent=L('산 다음엔, Fillview 앱으로','After you buy, use the Fillview app');
-  document.getElementById('appP').textContent=L('오늘 더 잃어도 되는 금액을 계산하고, cTrader 연결이나 MT5 파일로 매매 기록을 가져와요. 차트에는 금·나스닥 같은 프롭 종목을 모아 뒀어요.','See how much you can still lose today, pull in trades from cTrader or an MT5 file, and chart prop instruments like gold and the Nasdaq.');
+  document.getElementById('appP').textContent=L('앱을 열면 내 프롭 계좌가 먼저 나와요. 오늘 더 잃어도 되는 금액, 탈락선과 목표 사이 내 위치, 되는 것·안 되는 것, 한국 시간으로 한도가 다시 채워지는 시각을 보여 줘요. 계좌가 여러 개여도 한 화면에서 봐요.','The app opens on your prop account: how much you can still lose today, where you stand between the fail line and the target, what is allowed, and when the daily limit resets in your time. Several accounts fit on one screen.');
   document.getElementById('appB').textContent=L('앱 열기','Open the app');
   document.getElementById('disc').textContent=L('Fillview는 투자 조언이나 매수·매도 신호를 주지 않고 수익을 보장하지 않아요. 가격은 할인 전 정가이며 회사가 언제든 바꿀 수 있으니, 사기 전에 회사 공식 규칙을 꼭 확인하세요.','Fillview gives no investment advice or buy/sell signals and promises no profits. Prices are list prices before discounts and firms can change them at any time — always check the firm\'s official rules before buying.');
   if(OPEN)detail(OPEN,true)}
+var ICN=[['news',['뉴스','News']],['wk',['주말 보유','Weekend']],['ea',['EA','EA']],['copy',['계좌 카피','Copy']],['hedge',['계좌 간 헤징','Cross hedge']],['tl',['기간 무제한','No deadline']]];
+var ICP={ok:['ok','M5 12l5 5L20 7'],cond:['cond','M12 4l9 16H3zM12 11v3'],no:['no','M6 6l12 12M18 6L6 18'],'?':['q','M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6M12 17h.01']};
+function tzOff(tz){var d=new Date();try{return(Date.parse(d.toLocaleString('en-US',{timeZone:tz}))-Date.parse(d.toLocaleString('en-US',{timeZone:'UTC'})))/6e4}catch(e){return 0}}
+function kst(tz,h){return((h*60-tzOff(tz)+540)/60%24+24)%24}
+function glance(x,s,r){var id=x.id,m=(D.aic||{})[id],z=(D.arst||{})[id],nod=(D.anodll||[]).indexOf(id)>=0,lim=(D.acl||{})[(D.afirm||{})[id]],src=(D.aisrc||{})[id];
+  var maxF=s-r.ml$,dayF=r.dl$==null?null:s-r.dl$,tgt=r.tgt$.length?s+r.tgt$[0]:null,lo=maxF-s*.005,hi=(tgt||s*1.05)+s*.005,pc=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))};
+  var pm=pc(maxF),pd=dayF==null?pm:pc(Math.max(dayF,maxF)),pe=pc(s);
+  var h='<div class="glance"><h4>'+L('한눈에 보기','At a glance')+'<span>'+L('시작 잔고 '+sizeLab(s)+' 기준 예시','Example at a '+sizeLab(s)+' start')+'</span></h4>';
+  h+='<div class="abar"><div class="atr"><i class="r" style="width:'+pm+'%"></i><i class="y" style="width:'+Math.max(0,pd-pm)+'%"></i><i class="g" style="flex:1"></i></div><b class="anow" style="left:calc('+pe+'% - 2px)"></b></div>';
+  h+='<div class="alg"><span><b class="r">'+L('탈락','Fail')+'</b>'+money(maxF)+'</span>'+(dayF!=null?'<span><b class="y">'+L('하루 바닥','Daily floor')+'</b>'+money(dayF)+'</span>':'')+'<span><b class="a">'+L('시작','Start')+'</b>'+money(s)+'</span><span class="e"><b>'+L('1단계 목표','Step 1 target')+'</b>'+(tgt?money(tgt):'–')+'</span></div>';
+  if(r.mx==='trail')h+='<p class="gm">'+L('추적 방식이라 계좌가 오르면 탈락선도 따라 올라가요.','Trailing: the fail line rises as the account rises.')+'</p>';
+  h+='<div class="gsub">'+L('되는 것 · 안 되는 것','Allowed · not allowed')+'</div>';
+  if(m){h+='<div class="aic">'+ICN.map(function(a){var st=m[a[0]]||'?',c=ICP[st];return '<div class="'+c[0]+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+c[1]+'"/></svg><span>'+L(a[1][0],a[1][1])+'</span></div>'}).join('')+'</div><p class="gm">'+L('초록 = 됨 · 노랑 = 조건 있음 · 빨강 = 안 됨 · 회색 = 확인 중','Green = allowed · yellow = conditions · red = not allowed · grey = pending')+(src?' · '+(src==='firm'?L('대부분 회사 도움말 기준','mostly from the firm\'s help center'):L('리뷰 사이트 기준 — 원문 확인 권장','from review sites — check the firm\'s rules')):'')+'</p>'}
+  else h+='<p class="gm">'+L('아직 정리 중이에요. 아래 매매 규칙을 확인하세요.','Still being compiled — see trading rules below.')+'</p>';
+  h+='<div class="gsub">'+L('하루 한도 (한국 시간)','Daily limit (Korea time)')+'</div>';
+  if(nod)h+='<p class="gp">'+L('이 상품은 일일 손실 한도가 없어요. 전체 한도(탈락선)만 지키면 돼요.','This plan has no daily loss limit — only the overall fail line counts.')+'</p>';
+  else if(z){var k=kst(z[0],z[1]),hh=Math.floor(k+1e-6),mm=Math.round((k-hh)*60),t=('0'+hh).slice(-2)+':'+('0'+mm).slice(-2),pct=k/24*100;
+    h+='<div class="aday"><i style="left:'+pct+'%"></i></div><div class="adl"><span>0'+L('시','h')+'</span><span style="left:'+Math.min(pct,56)+'%">'+t+' '+L('한도 초기화','daily reset')+'</span><span class="e">24'+L('시','h')+'</span></div>'}
+  else h+='<p class="gm">'+L('한도가 다시 채워지는 시각은 확인 중이에요.','Reset time not confirmed yet.')+'</p>';
+  if(lim)h+='<div class="gsub">'+L('계좌 여러 개','Multiple accounts')+'</div><p class="gp">'+E(L(lim.ko,lim.en))+'</p><p class="gp"><b>'+L('카피','Copy')+'</b> · '+E(L(lim.copy.ko,lim.copy.en))+'</p><p class="gm">'+(lim.src==='firm'?L('회사 도움말 기준','From the firm\'s help center'):L('리뷰 사이트 기준','From review sites'))+'</p>';
+  return h+'</div>'}
+var GD=[[['프롭 챌린지는 "시험 보고 회사 돈 받기"예요','A prop challenge is "pass a test, trade firm money"'],function(){return '<ol class="gf"><li><b>'+L('참가비','Fee')+'</b>'+L('보통 $50~$600 (1회 또는 매달)','Usually $50–$600 (once or monthly)')+'</li><li><b>'+L('평가','Evaluation')+'</b>'+L('목표를 채우고 손실 한도는 지키기','Hit the target, stay inside the loss limits')+'</li><li><b>'+L('펀딩 계좌','Funded account')+'</b>'+L('대부분 모의 자금으로 계속 매매','Keep trading, mostly on simulated funds')+'</li><li class="on"><b>'+L('수익 배분','Profit split')+'</b>'+L('번 돈의 80~90%를 받음','You get 80–90% of what you make')+'</li></ol><p class="gw">'+L('대부분은 평가에서 떨어져요. 참가비는 잃어도 되는 돈으로만 쓰세요.','Most traders fail the evaluation. Only spend what you can afford to lose.')+'</p>'}],
+ [['손실 한도는 두 개예요','There are two loss limits'],function(){return '<p>'+L('<b>하루 한도</b>: 하루에 이만큼 넘게 잃으면 탈락. 매일 정해진 시각에 다시 채워져요.','<b>Daily limit</b>: lose more than this in one day and you fail. It refills at a set time each day.')+'</p><p>'+L('<b>전체 한도</b>: 계좌가 이 선 아래로 내려가면 탈락.','<b>Max limit</b>: if the account drops below this line, you fail.')+'</p><div class="abar" style="height:16px"><div class="atr" style="inset:0"><i class="r" style="width:30%"></i><i class="y" style="width:20%"></i><i class="g" style="flex:1"></i></div></div><p class="gm">'+L('빨강 = 전체 한도 아래 · 노랑 = 오늘 한도 안쪽','Red = below the max limit · yellow = inside today\'s limit')+'</p>'}],
+ [['고정 vs 추적','Static vs trailing'],function(){return '<p>'+L('<b>고정</b>: 탈락선이 시작 잔고 기준에서 안 움직여요.','<b>Static</b>: the fail line stays put, based on the starting balance.')+'</p><p>'+L('<b>추적</b>: 계좌가 오르면 탈락선도 따라 올라와요. 벌었다가 돌려주면 생각보다 빨리 탈락해요.','<b>Trailing</b>: as the account rises, the fail line follows. Give back gains and you fail sooner than you think.')+'</p>'}],
+ [['돈은 언제 받나요','When do you get paid'],function(){return '<p>'+L('회사마다 첫 출금까지 기간(예: 14일·21일), 출금 주기, 한 번에 받을 수 있는 한도가 달라요. 상품 상세의 "출금"을 확인하세요.','Each firm sets its own wait for the first payout (e.g. 14 or 21 days), how often you can withdraw, and per-payout caps. Check "Payouts" on the plan page.')+'</p>'}],
+ [['흔한 탈락 이유','Common ways to fail'],function(){return '<ul class="gu"><li>'+L('뉴스 발표 때 큰 수량','Big size into news')+'</li><li>'+L('하루 한도를 잊고 복수 매매','Revenge trading past the daily limit')+'</li><li>'+L('주말 보유 금지 계좌에서 주말 넘김','Holding over a weekend where it\'s not allowed')+'</li><li>'+L('추적 낙폭에서 번 돈을 돌려줌','Giving back gains under a trailing limit')+'</li></ul>'}]];
 function detail(id,keep){var x=null;D.firms.forEach(function(y){if(y.id===id&&!y.x)x=y});if(!x)return close();OPEN=id;var d=D.det[x.id]||{};
   var s=(DSZ&&x.sizes.indexOf(DSZ)>=0)?DSZ:((+S.sz&&x.sizes.indexOf(+S.sz)>=0)?+S.sz:rep(x)),r=rule(x,s),pr=(x.price||{})[s]||'';
   var pend='<span class="pend">'+L('확인 중','Not confirmed')+'</span>';
@@ -162,6 +213,7 @@ function detail(id,keep){var x=null;D.firms.forEach(function(y){if(y.id===id&&!y
   var h='<div class="dh">'+tile(x,1)+'<div><h3>'+E(T(x.f))+'</h3><p>'+E(x.p)+' · '+E(L(KIND[x.k][0],KIND[x.k][1]))+'</p></div><button class="x" data-close aria-label="Close">✕</button></div>'+
    '<div class="szs">'+x.sizes.map(function(v){return '<button class="chip'+(v===s?' on':'')+'" data-dsz="'+v+'">'+sizeLab(v)+'</button>'}).join('')+'</div>'+
    '<div class="pbig"><b>'+E(pr||'–')+'</b><span>'+(pr?(x.pm?L('매달 · 정가','monthly · list price'):L('1회 · 정가','one-time · list price')):L('이 크기 가격은 확인 중','price for this size not confirmed'))+'</span></div><div class="steps">'+steps+'</div>';
+  h+=glance(x,s,r);
   h+=blk(L('손실 규칙','Loss rules'),rowH(L('일일 손실','Daily loss'),fv(x,x.u==='pct'?r.dl:r.dl$,r.dl$)+(x.u==='pct'&&r.dl$!=null?' <span style="color:var(--mute)">('+money(r.dl$)+')</span>':''))+(x.dlb?row(L('일일 기준','Daily basis'),x.dlb):'')+
     rowH(L('최대 손실','Max loss'),fv(x,x.u==='pct'?r.ml:r.ml$,r.ml$)+' · '+(r.mx==='trail'?L('추적 (최고점 따라 올라감)','Trailing (follows the high)'):L('고정 (시작 잔고 기준)','Static (from start balance)')))+
     row(L('1회 최대 위험','Max risk per trade'),d.risk)+row(L('일관성 규칙','Consistency rule'),x.cons)+row(L('최소 거래일','Min. trading days'),r.days?r.days+L('일',' days'):L('없음','None'))+row(L('기간','Time limit'),d.tl));
@@ -188,7 +240,7 @@ var b=document.getElementById('langBtn');function setL(l){LANG=l;document.docume
   document.querySelectorAll('[data-t]').forEach(function(n){var p=n.dataset.t.split('|');n.textContent=l==='ko'?p[1]:p[0]});document.title=L('프롭 챌린지 비교 — Fillview','Prop firm challenges compared — Fillview');if(D)render()}
 var c=null;try{c=localStorage.getItem('fvLang')}catch(_){}c=c?(c==='ko'?'ko':'en'):(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(z==='Asia/Seoul'||String(navigator.language||'').toLowerCase().indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();
 b.onclick=function(){setL(LANG==='ko'?'en':'ko')};setL(c);
-fetch('prop-firms.json?v=20261214d').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했어요. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
+fetch('prop-firms.json?v=20261214e').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했어요. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
 })();
 </script>
 <script src="glass.js?v=bfc1a035" defer></script>
