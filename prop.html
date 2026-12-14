@@ -14,6 +14,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);-webkit-backd
 .lang{border:1px solid var(--line);background:transparent;border-radius:99px;padding:.3rem .7rem;font:inherit;font-size:.82rem;color:var(--mute);cursor:pointer}
 .hero{padding:44px 0 10px}.hero h1{font-size:clamp(1.9rem,5.4vw,3.1rem);letter-spacing:-.035em;line-height:1.12;margin:0 0 12px}.hero h1 i{font-style:normal;color:var(--acc)}
 .hero p{color:#BDBDBD;margin:0;max-width:640px}
+.hero{display:grid;gap:26px;align-items:center}@media (min-width:900px){.hero{grid-template-columns:1.05fr 1fr}}
+.art{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 50px rgba(196,248,42,.08))}.art text{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+.trb{display:inline-block;font-style:normal;font-weight:800;font-size:.7rem;border-radius:99px;padding:0 7px;margin-right:4px;background:#1a1a1a}.trb.hi{color:#9BE36A}.trb.mid{color:#E9C46A}.trb.lo{color:#F28A9C}
+.trh{display:flex;align-items:center;gap:14px;margin:2px 0 10px}.trh b.n{font-size:2.2rem;letter-spacing:-.03em}.trh .hi{color:#9BE36A}.trh .mid{color:#E9C46A}.trh .lo{color:#F28A9C}.trh span{display:flex;flex-direction:column;font-size:.86rem}.trh small{color:var(--mute);font-size:.74rem}
+.trr{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;font-size:.82rem;padding:4px 0}.trr i{height:7px;border-radius:4px;background:#232323;overflow:hidden}.trr i b{display:block;height:100%;background:var(--acc)}.trr small{color:var(--mute)}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:120px}
 .stats b{display:block;font-size:1.35rem;letter-spacing:-.02em}.stats span{font-size:.78rem;color:var(--mute)}
 .bar{padding:14px 0 6px;margin-top:22px}@media (min-width:900px){.bar{position:sticky;top:60px;z-index:10;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
@@ -71,7 +76,21 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font
 </head><body>
 <header><div class="wrap nav"><a class="logo" href="index.html">Fillview<i>_</i></a><span class="grow"></span><a class="nl" href="https://app.fillview.trade" data-t="Open app|앱 열기">Open app</a><button class="lang" id="langBtn">한국어</button></div></header>
 <main class="wrap">
-<section class="hero"><h1 id="h1"></h1><p id="sub"></p><div class="stats" id="stats"></div></section>
+<section class="hero"><div class="hcol"><h1 id="h1"></h1><p id="sub"></p><div class="stats" id="stats"></div></div><svg class="art" viewBox="0 0 520 330" role="img" aria-label="Equity curve passing two challenge phases to a funded account">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4F82A" stop-opacity=".35"/><stop offset="1" stop-color="#C4F82A" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="518" height="328" rx="26" fill="#0d0d0d" stroke="#232323"/>
+<g font-family="inherit" font-size="11" fill="#8E8E8E"><text x="28" y="38" fill="#fff" font-size="14" font-weight="700">$100,000</text><text x="28" y="56">Challenge · 2-Step</text></g>
+<rect x="396" y="24" width="98" height="30" rx="15" fill="#1d2a12"/><text x="445" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#C4F82A">FUNDED ✓</text>
+<g stroke="#232323"><line x1="180" y1="78" x2="180" y2="290"/><line x1="330" y1="78" x2="330" y2="290"/></g>
+<g font-size="10" fill="#8E8E8E" font-weight="700"><text x="40" y="94">PHASE 1 · +8%</text><text x="192" y="94">PHASE 2 · +5%</text><text x="342" y="94">FUNDED · 80–95%</text></g>
+<line x1="28" y1="128" x2="180" y2="128" stroke="#C4F82A" stroke-dasharray="5 5" opacity=".7"/><line x1="180" y1="150" x2="330" y2="150" stroke="#C4F82A" stroke-dasharray="5 5" opacity=".7"/>
+<line x1="28" y1="268" x2="492" y2="268" stroke="#D9475F" stroke-dasharray="6 5"/><text x="490" y="284" text-anchor="end" font-size="10" fill="#D9475F" font-weight="700">MAX LOSS −10%</text>
+<path d="M28 220 L52 212 L70 226 L92 200 L112 206 L132 176 L150 184 L170 140 L180 128 L198 190 L216 182 L236 196 L256 170 L276 176 L298 158 L318 152 L330 150 L352 204 L372 196 L394 182 L414 188 L436 166 L458 172 L478 150 L492 144 L492 290 L28 290Z" fill="url(#ga)"/>
+<path d="M28 220 L52 212 L70 226 L92 200 L112 206 L132 176 L150 184 L170 140 L180 128 L198 190 L216 182 L236 196 L256 170 L276 176 L298 158 L318 152 L330 150 L352 204 L372 196 L394 182 L414 188 L436 166 L458 172 L478 150 L492 144" fill="none" stroke="#C4F82A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="180" cy="128" r="6" fill="#000" stroke="#C4F82A" stroke-width="3"/><circle cx="330" cy="150" r="6" fill="#000" stroke="#C4F82A" stroke-width="3"/>
+<g transform="translate(380 214)"><rect width="112" height="40" rx="12" fill="#141414" stroke="#232323"/><text x="12" y="17" font-size="9" fill="#8E8E8E">PAYOUT</text><text x="12" y="32" font-size="13" font-weight="800" fill="#fff">+$4,820</text></g>
+<g transform="translate(40 236)"><rect width="128" height="40" rx="12" fill="#141414" stroke="#232323"/><text x="12" y="17" font-size="9" fill="#8E8E8E">DAILY LOSS LEFT</text><text x="12" y="32" font-size="13" font-weight="800" fill="#25A750">$3,140</text></g>
+</svg></section>
 <div class="bar"><div class="row" id="fk"></div><div class="row" id="fp"></div><div class="row" id="fs"></div><div class="sortr"><span id="cnt"></span><select id="sort" aria-label="Sort"></select></div></div>
 <div class="grid" id="grid"></div>
 <h2 class="sec" id="howT"></h2><div class="how" id="how"></div>
@@ -83,7 +102,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font
 <div id="dlg" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <script>
 (function(){
-var LANG='en',D=null,S={k:'all',ph:'all',sz:0,sort:'price'},OPEN=null,DSZ=0;
+var LANG='en',D=null,S={k:'all',ph:'all',sz:0,sort:'trust'},OPEN=null,DSZ=0;
 function L(ko,en){return LANG==='ko'?ko:en}
 function T(v){return v&&typeof v==='object'?(LANG==='ko'?v.ko:v.en):(v||'')}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -101,13 +120,13 @@ function sizeLab(v){return '$'+(v>=1000?v/1000+'K':v)}
 function live(){return D.firms.filter(function(x){return !x.x})}
 function splitN(x){var m=String(T(x.split)).match(/(\d+)\s*%(?!.*\d+\s*%)/);return m?+m[1]:0}
 function rows(){var sz=+S.sz||0;return live().filter(function(x){return(S.k==='all'||x.k===S.k)&&(!sz||x.sizes.indexOf(sz)>=0)}).map(function(x){var s=sz||rep(x),r=rule(x,s),n=r.tgt.length,pct=function(v){return v==null?null:(x.u==='pct'?v:v/s*100)},pr=(x.price||{})[s]||'';
-  return{x:x,s:s,r:r,n:n,dl:pct(x.u==='pct'?r.dl:r.dl$),ml:pct(x.u==='pct'?r.ml:r.ml$),pr:pr,pv:pr?parseFloat(String(pr).replace(/[^0-9.]/g,''))||0:0,sp:splitN(x),p1:(D.p1||{})[x.id]||99,warn:(x.sig||[]).some(function(g){return g.t==='warn'}),good:(x.sig||[]).some(function(g){return g.t==='good'})}})
+  return{x:x,s:s,r:r,n:n,dl:pct(x.u==='pct'?r.dl:r.dl$),ml:pct(x.u==='pct'?r.ml:r.ml$),pr:pr,pv:pr?parseFloat(String(pr).replace(/[^0-9.]/g,''))||0:0,sp:splitN(x),p1:(D.p1||{})[x.id]||99,tr:((D.trust||{})[x.id]||{n:0}).n,warn:(x.sig||[]).some(function(g){return g.t==='warn'}),good:(x.sig||[]).some(function(g){return g.t==='good'})}})
   .filter(function(o){return S.ph==='all'||(S.ph==='1'?o.n===1:o.n>=2)}).sort(function(a,b){var s=S.sort;
-   if(s==='price')return(a.pv||1e9)-(b.pv||1e9);if(s==='daily')return(b.dl==null?99:b.dl)-(a.dl==null?99:a.dl);if(s==='max')return(b.ml||0)-(a.ml||0);if(s==='split')return b.sp-a.sp;if(s==='pay')return a.p1-b.p1;return 0})}
+   if(s==='price')return(a.pv||1e9)-(b.pv||1e9);if(s==='daily')return(b.dl==null?99:b.dl)-(a.dl==null?99:a.dl);if(s==='max')return(b.ml||0)-(a.ml||0);if(s==='split')return b.sp-a.sp;if(s==='pay')return a.p1-b.p1;if(s==='trust')return b.tr-a.tr;return 0})}
 function card(o){var x=o.x,r=o.r,d=D.det[x.id]||{},tags=[];
   if(d.pay1)tags.push(L('첫 출금 ','1st payout ')+T(d.pay1));else if(d.payf)tags.push(L('출금 ','Payout ')+T(d.payf));
   if(d.ref)tags.push(T(d.ref));if(x.plat)tags.push(String(T(x.plat)).split(' · ').slice(0,2).join(' · '));
-  return '<button class="card" data-o="'+x.id+'"><div class="top">'+tile(x)+'<span class="nm"><b>'+E(T(x.f))+(o.warn?' <i class="w">⚠</i>':o.good?' <i class="g">✓</i>':'')+'</b><span>'+E(x.p)+' · '+sizeLab(o.s)+' · '+E(L(KIND[x.k][0],KIND[x.k][1]))+'</span></span><span class="pr"><b>'+E(o.pr||'–')+'</b><span>'+(o.pr?(x.pm?L('매달','monthly'):L('1회','one-time')):L('가격 확인 중','price pending'))+'</span></span></div>'+
+  return '<button class="card" data-o="'+x.id+'"><div class="top">'+tile(x)+'<span class="nm"><b>'+E(T(x.f))+(o.warn?' <i class="w">⚠</i>':o.good?' <i class="g">✓</i>':'')+'</b><span><i class="trb '+(o.tr>=75?'hi':o.tr>=55?'mid':'lo')+'">'+L('신뢰 ','Trust ')+o.tr+'</i>'+E(x.p)+' · '+sizeLab(o.s)+' · '+E(L(KIND[x.k][0],KIND[x.k][1]))+'</span></span><span class="pr"><b>'+E(o.pr||'–')+'</b><span>'+(o.pr?(x.pm?L('매달','monthly'):L('1회','one-time')):L('가격 확인 중','price pending'))+'</span></span></div>'+
    '<div class="st"><div><i>'+L('목표','Target')+'</i><b>'+E(tg(x,r))+'</b></div><div><i>'+L('일일','Daily')+'</i><b>'+fv(x,x.u==='pct'?r.dl:r.dl$,r.dl$)+'</b></div><div><i>'+L('최대','Max')+'</i><b>'+fv(x,x.u==='pct'?r.ml:r.ml$,r.ml$)+'<em>'+(r.mx==='trail'?L('추적','trail'):L('고정','static'))+'</em></b></div><div><i>'+L('배분','Split')+'</i><b>'+E(T(x.split)||'–')+'</b></div></div>'+
    (tags.length?'<div class="tags">'+tags.slice(0,3).map(function(t){return '<span>'+E(t)+'</span>'}).join('')+'</div>':'')+
    '<div class="cta"><span></span><b>'+L('규칙 전부 보기 →','See all rules →')+'</b></div></button>'}
@@ -119,11 +138,11 @@ function render(){var lv=live(),firms={};lv.forEach(function(x){firms[T(x.f)]=1}
   chips('fk','k',[['all',L('전체','All')],['cfd',L('외환·CFD','Forex · CFD')],['fut',L('선물','Futures')],['crypto',L('코인','Crypto')]],S.k);
   chips('fp','ph',[['all',L('단계 전체','Any steps')],['1',L('1단계','1-step')],['2',L('2단계','2-step')]],S.ph);
   chips('fs','sz',[[0,L('대표 크기','Typical size')]].concat([5000,10000,25000,50000,100000,200000].map(function(v){return[v,sizeLab(v)]})),+S.sz||0);
-  document.getElementById('sort').innerHTML=[['price',L('가격 낮은 순','Price: low first')],['daily',L('일일 한도 넓은 순','Daily limit: widest')],['max',L('최대 손실 넓은 순','Max loss: widest')],['split',L('수익 배분 높은 순','Profit split: highest')],['pay',L('첫 출금 빠른 순','First payout: soonest')]].map(function(a){return '<option value="'+a[0]+'"'+(S.sort===a[0]?' selected':'')+'>'+E(a[1])+'</option>'}).join('');
+  document.getElementById('sort').innerHTML=[['trust',L('신뢰 지수 높은 순','Trust index: highest')],['price',L('가격 낮은 순','Price: low first')],['daily',L('일일 한도 넓은 순','Daily limit: widest')],['max',L('최대 손실 넓은 순','Max loss: widest')],['split',L('수익 배분 높은 순','Profit split: highest')],['pay',L('첫 출금 빠른 순','First payout: soonest')]].map(function(a){return '<option value="'+a[0]+'"'+(S.sort===a[0]?' selected':'')+'>'+E(a[1])+'</option>'}).join('');
   var R=rows();document.getElementById('cnt').textContent=L(R.length+'개 상품',R.length+' plans');
   document.getElementById('grid').innerHTML=R.length?R.map(card).join(''):'<p class="empty">'+L('조건에 맞는 상품이 없어요.','No plans match these filters.')+'</p>';
   document.getElementById('howT').textContent=L('어떻게 고르고 빼나요','How we list and remove firms');
-  document.getElementById('how').innerHTML=[[L('공식 규칙만','Official rules only'),L('숫자는 회사 공식 페이지에서 직접 확인해요. 못 찾은 칸은 지어내지 않고 "확인 중"으로 둬요.','Every number is checked on the firm\'s own page. Anything we can\'t find stays "Not confirmed" instead of a guess.')],[L('출금 문제 = 제외','Payout problems = out'),L('Trustpilot 경고·평점 삭제, 규제 기관 경고, 출금 거절·중단 보도가 있으면 목록에서 빼요.','A Trustpilot warning or removed rating, a regulator warning, or reported payout refusals or halts takes a firm off the list.')],[L('순서는 정렬로만','Order = your sort'),L('제휴 링크가 생겨도 순서는 바뀌지 않고, 링크마다 "제휴 링크"라고 표시해요.','Affiliate links, when added, never change the order and are always labelled "Affiliate".')]].map(function(a){return '<div><b>'+E(a[0])+'</b><p>'+E(a[1])+'</p></div>'}).join('');
+  document.getElementById('how').innerHTML=[[L('공식 규칙만','Official rules only'),L('숫자는 회사 공식 페이지에서 직접 확인해요. 못 찾은 칸은 지어내지 않고 "확인 중"으로 둬요.','Every number is checked on the firm\'s own page. Anything we can\'t find stays "Not confirmed" instead of a guess.')],[L('출금 문제 = 제외','Payout problems = out'),L('Trustpilot 경고·평점 삭제, 규제 기관 경고, 출금 거절·중단 보도가 있으면 목록에서 빼요.','A Trustpilot warning or removed rating, a regulator warning, or reported payout refusals or halts takes a firm off the list.')],[L('신뢰 지수','Trust index'),L('운영 기간 25 · 경고 없음 30 · 출금 증거 20 · 규칙 출처 15 · 규칙 공개 10. 우리가 확인한 사실로만 매기고, 모르는 칸은 0점이라 데이터가 적으면 낮게 나와요.','Years running 25 · no warnings 30 · payout proof 20 · rule source 15 · rules disclosed 10. Scored only from facts we checked; unknowns score 0, so thin data means a lower score.')],[L('순서는 정렬로만','Order = your sort'),L('제휴 링크가 생겨도 순서는 바뀌지 않고, 링크마다 "제휴 링크"라고 표시해요.','Affiliate links, when added, never change the order and are always labelled "Affiliate".')]].map(function(a){return '<div><b>'+E(a[0])+'</b><p>'+E(a[1])+'</p></div>'}).join('');
   var ex={};D.firms.filter(function(x){return x.x}).forEach(function(x){ex[T(x.f)]=x});
   document.getElementById('exT').textContent=L('뺀 회사','Firms we removed');
   document.getElementById('ex').innerHTML=Object.keys(ex).map(function(k){return '<div><b>'+E(k)+'</b><span>'+E(T(ex[k].x))+'</span></div>'}).join('');
@@ -149,7 +168,8 @@ function detail(id,keep){var x=null;D.firms.forEach(function(y){if(y.id===id&&!y
   h+=blk(L('출금','Payouts'),row(L('수익 배분','Profit split'),x.split)+row(L('첫 출금','First payout'),d.pay1)+row(L('출금 주기','Frequency'),d.payf)+row(L('출금 한도','Payout cap'),d.cap)+row(L('참가비 환불','Fee refund'),d.ref));
   h+=blk(L('매매 규칙','Trading rules'),row(L('뉴스 매매','News trading'),x.news)+row(L('주말·밤샘 보유','Weekend & overnight'),d.wk)+row(L('EA (자동매매)','EAs'),d.ea)+row(L('레버리지','Leverage'),d.lev)+row(L('플랫폼','Platforms'),x.plat)+row(L('종목','Instruments'),d.ins));
   if((d.ex||[]).length||x.note)h+=blk(L('알아 둘 점','Good to know'),(d.ex||[]).map(function(e){return '<p class="li">'+E(T(e))+'</p>'}).join('')+(x.note?'<p class="li">'+E(T(x.note))+'</p>':''));
-  h+=blk(L('신뢰','Trust'),'<p style="margin:2px 0 6px">'+st+'</p>'+((x.sig||[]).length?x.sig.map(function(g){return '<p class="sig '+g.t+'">'+(g.t==='warn'?'⚠ ':g.t==='good'?'✓ ':'')+E(L(g.ko,g.en))+'</p>'}).join(''):'<p class="small" style="margin:0 0 8px">'+L('출금 거절·규제 경고 보도를 찾지 못했어요.','No reports of payout refusals or regulator warnings found.')+'</p>')+'<p style="margin:6px 0 8px;font-size:.88rem"><a href="https://www.trustpilot.com/review/'+E(x.dom)+'" target="_blank" rel="noopener">'+L('Trustpilot 리뷰 보기','Read Trustpilot reviews')+' ↗</a></p>');
+  var tr=(D.trust||{})[x.id]||{n:0,p:[]},TN={age:L('운영 기간','Years running'),warn:L('경고 없음','No warnings'),pay:L('출금 증거','Payout proof'),src:L('규칙 출처','Rule source'),open:L('규칙 공개','Rules disclosed')},cl=tr.n>=75?'hi':tr.n>=55?'mid':'lo';
+  h+=blk(L('신뢰','Trust'),'<div class="trh"><b class="n '+cl+'">'+tr.n+'</b><span><b>'+L('Fillview 신뢰 지수','Fillview trust index')+'</b><small>'+L('우리 기준 · 100점 만점 · Trustpilot 점수 아님','Our own score out of 100 · not a Trustpilot score')+'</small></span></div>'+tr.p.map(function(a){return '<div class="trr"><span>'+TN[a[0]]+(a[0]==='age'?' <small>'+(tr.since?tr.since+'~':L('확인 중','n/a'))+'</small>':'')+'</span><i><b style="width:'+(a[1]/a[2]*100)+'%"></b></i><span>'+a[1]+'/'+a[2]+'</span></div>'}).join('')+'<p style="margin:10px 0 6px">'+st+'</p>'+((x.sig||[]).length?x.sig.map(function(g){return '<p class="sig '+g.t+'">'+(g.t==='warn'?'⚠ ':g.t==='good'?'✓ ':'')+E(L(g.ko,g.en))+'</p>'}).join(''):'<p class="small" style="margin:0 0 8px">'+L('출금 거절·규제 경고 보도를 찾지 못했어요.','No reports of payout refusals or regulator warnings found.')+'</p>')+'<p style="margin:6px 0 8px;font-size:.88rem"><a href="https://www.trustpilot.com/review/'+E(x.dom)+'" target="_blank" rel="noopener">'+L('Trustpilot 리뷰 보기','Read Trustpilot reviews')+' ↗</a></p>');
   h+='<div class="acts"><a class="btn ghost" href="'+E(x.src)+'" target="_blank" rel="noopener">'+L('공식 규칙 원문','Official rules')+' ↗</a><a class="btn" href="https://'+E(x.dom)+'" target="_blank" rel="noopener">'+L('공식 사이트에서 구매','Buy on official site')+' ↗</a></div>'+
    '<p class="small">'+L('제휴 링크 아님 · 공식 사이트로 바로 가요. 확인 ','Not an affiliate link · goes straight to the firm. Checked ')+E(D.chk)+'. '+L('"확인 중"은 공식 페이지에서 아직 못 찾은 칸이에요.','"Not confirmed" means we haven\'t found it on the official page yet.')+'</p>';
   document.getElementById('sheet').innerHTML=h;var g=document.getElementById('dlg');if(!g.classList.contains('on')){g.classList.add('on');document.body.style.overflow='hidden';document.getElementById('sheet').scrollTop=0}
@@ -168,7 +188,7 @@ var b=document.getElementById('langBtn');function setL(l){LANG=l;document.docume
   document.querySelectorAll('[data-t]').forEach(function(n){var p=n.dataset.t.split('|');n.textContent=l==='ko'?p[1]:p[0]});document.title=L('프롭 챌린지 비교 — Fillview','Prop firm challenges compared — Fillview');if(D)render()}
 var c=null;try{c=localStorage.getItem('fvLang')}catch(_){}c=c?(c==='ko'?'ko':'en'):(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(z==='Asia/Seoul'||String(navigator.language||'').toLowerCase().indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();
 b.onclick=function(){setL(LANG==='ko'?'en':'ko')};setL(c);
-fetch('prop-firms.json?v=20261214').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했어요. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
+fetch('prop-firms.json?v=20261214b').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했어요. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
 })();
 </script>
 <script src="glass.js?v=bfc1a035" defer></script>
