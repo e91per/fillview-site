@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font
 .gf li.on:before{background:var(--acc);color:#000}.gf b{display:block;color:#fff;font-size:.84rem}
 .gw{background:#2e1218;color:#F6B8C3;border-radius:12px;padding:8px 10px;font-size:.78rem;margin:8px 0 0}
 .gu{margin:0;padding-left:18px;font-size:.86rem;line-height:1.9;color:#D0D0D0}
-</style><link rel="stylesheet" href="glass.css?v=759947a8">
+.fvfh{font-size:1.15rem;margin:22px 0 10px}</style><link rel="stylesheet" href="glass.css?v=759947a8">
 </head><body>
 <header><div class="wrap nav"><a class="logo" href="index.html">Fillview<i>_</i></a><span class="grow"></span><nav class="pnav"><a class="nl" href="#grid" data-t="Compare|비교">Compare</a><a class="nl" href="learn.html" data-t="Learn|프롭 알아보기">Learn</a><a class="nl" href="index.html" data-t="App|앱 소개">App</a></nav><a class="nl pnapp" href="https://app.fillview.trade" data-t="Open app|앱 열기">Open app</a><button class="lang" id="langBtn">한국어</button></div></header>
 <main class="wrap">
@@ -114,6 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font
 <g transform="translate(380 214)"><rect width="112" height="40" rx="12" fill="#141414" stroke="#232323"/><text x="12" y="17" font-size="9" fill="#8E8E8E">PAYOUT</text><text x="12" y="32" font-size="13" font-weight="800" fill="#fff">+$4,820</text></g>
 <g transform="translate(40 236)"><rect width="128" height="40" rx="12" fill="#141414" stroke="#232323"/><text x="12" y="17" font-size="9" fill="#8E8E8E">DAILY LOSS LEFT</text><text x="12" y="32" font-size="13" font-weight="800" fill="#25A750">$3,140</text></g>
 </svg></section>
+<section class="fvfsec" id="firms"><h2 class="fvfh" data-t="Deals this week|이번 주 할인">Deals this week</h2><div id="fvfDeals"></div><h2 class="fvfh" style="margin-top:26px" data-t="Firms — every plan|회사별 전체 상품">Firms — every plan</h2><div id="fvfList"></div><h2 class="fvfh" id="grid0" style="margin-top:30px" data-t="Compare by rules|규칙으로 비교">Compare by rules</h2></section>
 <div class="bar"><div class="row" id="fk"></div><div class="row" id="fp"></div><div class="row" id="fs"></div><div class="sortr"><span id="cnt"></span><select id="sort" aria-label="Sort"></select></div></div>
 <div class="grid" id="grid" style="scroll-margin-top:200px"></div>
 <h2 class="sec" id="start" style="scroll-margin-top:80px"></h2><div class="gd" id="gd"></div>
@@ -243,5 +244,5 @@ b.onclick=function(){setL(LANG==='ko'?'en':'ko')};setL(c);
 fetch('prop-firms.json?v=20261214f').then(function(r){return r.json()}).then(function(j){D=j;render();var id=location.hash.slice(1);if(id)detail(id,true)}).catch(function(){document.getElementById('grid').innerHTML='<p class="empty">'+L('불러오지 못했습니다. 새로고침해 주세요.','Could not load. Please refresh.')+'</p>'});
 })();
 </script>
-<script src="glass.js?v=bfc1a035" defer></script>
+<script src="firms.js?v=96806b26" data-v="eb72e49d"></script><script src="glass.js?v=bfc1a035" defer></script>
 </body></html>

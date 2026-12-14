@@ -16,6 +16,16 @@ Object.assign(I18N.ko,{"wp.h": "프롭 트레이딩이란?", "wp.p": "프롭(Pro
 Object.assign(I18N.zh,{"wp.h": "什么是自营交易？", "wp.p": "自营公司让交易者用公司的资金交易。支付费用并通过评估（挑战）后，你用资助账户交易并拿走大部分利润。资助账户大多以模拟资金运行，公司支付你的利润分成。", "wp.1h": "费用", "wp.1p": "通常 $50–$600，一次性或按月", "wp.2h": "评估", "wp.2p": "在亏损限额内达到目标", "wp.3h": "资助账户", "wp.3p": "按同样规则继续交易", "wp.4h": "利润分成", "wp.4p": "通常 80–90% 的利润归你", "wp.w": "大多数交易者无法通过评估。只用你能承受损失的钱支付费用。"});
 Object.assign(I18N.es,{"wp.h": "¿Qué es el trading prop?", "wp.p": "Una firma prop permite operar con el capital de la firma. Pagas una cuota y superas una evaluación (el reto); luego operas una cuenta fondeada y te quedas con la mayor parte de la ganancia. Las cuentas fondeadas suelen usar fondos simulados y la firma te paga tu parte.", "wp.1h": "Cuota", "wp.1p": "Normalmente $50–$600, única o mensual", "wp.2h": "Evaluación", "wp.2p": "Alcanza el objetivo sin pasar los límites de pérdida", "wp.3h": "Cuenta fondeada", "wp.3p": "Sigue operando con las mismas reglas", "wp.4h": "Reparto", "wp.4p": "Normalmente recibes el 80–90%", "wp.w": "La mayoría no supera la evaluación. Paga solo cuotas que puedas permitirte perder."});
 Object.assign(I18N.pt,{"wp.h": "O que é trading prop?", "wp.p": "Uma mesa prop deixa traders operarem com o capital da mesa. Você paga uma taxa e passa numa avaliação (o desafio); depois opera uma conta financiada e fica com a maior parte do lucro. As contas financiadas costumam usar fundos simulados, e a mesa paga a sua parte.", "wp.1h": "Taxa", "wp.1p": "Normalmente $50–$600, única ou mensal", "wp.2h": "Avaliação", "wp.2p": "Bata a meta sem passar os limites de perda", "wp.3h": "Conta financiada", "wp.3p": "Continue operando com as mesmas regras", "wp.4h": "Divisão de lucro", "wp.4p": "Normalmente você recebe 80–90%", "wp.w": "A maioria não passa na avaliação. Pague só taxas que possa perder."});
+/* 프롭 알아보기 링크 (2026-12-14) */
+Object.assign(I18N.ko,{"nav.learn": "프롭 알아보기", "wp.more": "원리·역사·법까지 자세히 보기 →"});
+Object.assign(I18N.zh,{"nav.learn": "了解自营交易", "wp.more": "原理、历史与法规 →"});
+Object.assign(I18N.es,{"nav.learn": "Aprender", "wp.more": "Cómo funciona, historia y ley →"});
+Object.assign(I18N.pt,{"nav.learn": "Aprender", "wp.more": "Como funciona, história e leis →"});
+/* 회사 목록 (2026-12-14) */
+Object.assign(I18N.ko,{"pf.dh": "이번 주 할인", "pf.h": "프롭 회사", "pf.rules": "규칙으로 비교 →", "pf.p": "회사를 누르면 회사가 나눈 분류대로 모든 상품이 나옵니다. 금액은 달러입니다."});
+Object.assign(I18N.zh,{"pf.dh": "本周优惠", "pf.h": "自营公司", "pf.rules": "按规则比较 →", "pf.p": "点击公司即可按其自身分类查看所有方案。价格以美元显示。"});
+Object.assign(I18N.es,{"pf.dh": "Ofertas de la semana", "pf.h": "Firmas prop", "pf.rules": "Comparar por reglas →", "pf.p": "Toca una firma para ver todos sus planes, agrupados como los agrupa la firma. Precios en dólares."});
+Object.assign(I18N.pt,{"pf.dh": "Ofertas da semana", "pf.h": "Mesas prop", "pf.rules": "Comparar por regras →", "pf.p": "Toque numa mesa para ver todos os planos, agrupados como a mesa os agrupa. Preços em dólares."});
 /* 언어: 저장한 언어 → 영어 */
 (function(){
   const LS=['en','ko','zh','es','pt'];
@@ -58,8 +68,3 @@ Object.assign(I18N.pt,{"wp.h": "O que é trading prop?", "wp.p": "Uma mesa prop 
   /* 아이콘이 안 오면 첫 글자만 */
   document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('exi'))t.remove()},true);
 })();
-/* 프롭 알아보기 링크 (2026-12-14) */
-Object.assign(I18N.ko,{"nav.learn": "프롭 알아보기", "wp.more": "원리·역사·법까지 자세히 보기 →"});
-Object.assign(I18N.zh,{"nav.learn": "了解自营交易", "wp.more": "原理、历史与法规 →"});
-Object.assign(I18N.es,{"nav.learn": "Aprender", "wp.more": "Cómo funciona, historia y ley →"});
-Object.assign(I18N.pt,{"nav.learn": "Aprender", "wp.more": "Como funciona, história e leis →"});
