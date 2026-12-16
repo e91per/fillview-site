@@ -1,6 +1,10 @@
 /* 프롭 회사 목록 → 회사별 전체 상품(회사 분류대로, 달러) · 이번 주 할인 (2026-12-14) */
 (function(){
 var CAT=null,PF=null,LIVE=null,OPEN=null,TAB=0;
+var EMB=document.documentElement.classList.contains('emb');
+/* 앱 안(?embed=1): 표의 '+ 추가'를 누르면 Fillview 앱이 그 계좌를 바로 고른 채로 계좌 추가 화면을 엶 (보내는 건 회사·상품·크기뿐) */
+if(EMB){var st=document.createElement('style');st.textContent='.fvf-t td.fvf-add{text-align:right;width:1%;white-space:nowrap;padding-left:8px}.fvf-add button{border:1px solid #C4F82A;background:transparent;color:#C4F82A;border-radius:99px;padding:3px 10px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}.fvf-add button:active{background:#C4F82A;color:#000}';document.head.appendChild(st)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fvadd]');if(!b)return;e.preventDefault();try{parent.postMessage({type:'fillview-site:add',f:b.dataset.f,g:b.dataset.g,p:b.dataset.p,lab:b.dataset.l,size:+b.dataset.s},'*')}catch(_){}});
 function ko(){return document.documentElement.lang==='ko'}
 function L(k,e){return ko()?k:e}
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -61,8 +65,8 @@ function sheetHtml(o){var c=o.c,g=c.groups[Math.min(TAB,c.groups.length-1)],eurG
  if(c.groups.length>1)h+='<div class="fvf-gt">'+c.groups.map(function(x,i){return '<button data-fvt="'+i+'" class="'+(i===TAB?'on':'')+'">'+E(x.g)+'</button>'}).join('')+'</div>';
  g.items.forEach(function(it){var eu=eurG||it.eurRows,hasA=it.rows.some(function(r){return r[3]}),hasR=it.rows.some(function(r){return r[4]});
   h+='<div class="fvf-pg"><h4>'+E(it.p)+'<i>'+(it.bill==='mo'?L('매달 결제','Monthly'):L('1회 결제','One-time'))+'</i>'+(it.part?'<i>· '+L('일부 크기만 확인','Some sizes only')+'</i>':'')+(eu?'<i>· € '+L('결제, 달러 환산','billing, converted')+'</i>':'')+'</h4>'+
-  '<table class="fvf-t"><tr><th>'+L('계좌','Account')+'</th><th>'+L('가격','Price')+'</th>'+(hasA?'<th>'+L('활성화','Activation')+'</th>':'')+(hasR?'<th>'+L('재도전','Reset')+'</th>':'')+'</tr>'+
-  it.rows.map(function(r){var v=usd(r[2],eu),lo=r[5]!=null?usd(r[5],eu):null;return '<tr><td>'+E(sz(r[1],r[0]))+'</td><td><b>'+(v==null?L('확인 중','Checking'):(eu?'≈':'')+(lo!=null?fm(lo,eu)+'–':'')+fm(v,eu))+'</b>'+(eu&&v!=null?'<em>€'+r[2]+'</em>':'')+'</td>'+(hasA?'<td>'+(r[3]?fm(r[3]):'–')+'</td>':'')+(hasR?'<td>'+(r[4]?fm(r[4]):'–')+'</td>':'')+'</tr>'}).join('')+'</table>'+
+  '<table class="fvf-t"><tr><th>'+L('계좌','Account')+'</th><th>'+L('가격','Price')+'</th>'+(hasA?'<th>'+L('활성화','Activation')+'</th>':'')+(hasR?'<th>'+L('재도전','Reset')+'</th>':'')+(EMB?'<th></th>':'')+'</tr>'+
+  it.rows.map(function(r){var v=usd(r[2],eu),lo=r[5]!=null?usd(r[5],eu):null;return '<tr><td>'+E(sz(r[1],r[0]))+'</td><td><b>'+(v==null?L('확인 중','Checking'):(eu?'≈':'')+(lo!=null?fm(lo,eu)+'–':'')+fm(v,eu))+'</b>'+(eu&&v!=null?'<em>€'+r[2]+'</em>':'')+'</td>'+(hasA?'<td>'+(r[3]?fm(r[3]):'–')+'</td>':'')+(hasR?'<td>'+(r[4]?fm(r[4]):'–')+'</td>':'')+(EMB?'<td class="fvf-add"><button data-fvadd data-f="'+E(o.f)+'" data-g="'+E(g.g)+'" data-p="'+E(it.p)+'" data-l="'+E(r[0]||'')+'" data-s="'+r[1]+'" aria-label="'+L('내 계좌에 추가','Add to my accounts')+'">'+L('+ 추가','+ Add')+'</button></td>':'')+'</tr>'}).join('')+'</table>'+
   (it.pid?'<button class="fvf-rl" data-fvr="'+E(it.pid)+'">'+L('규칙 전부 보기 →','See all rules →')+'</button>':'')+'</div>'});
  h+=rvBlock(o);
  h+='<div class="fvf-src">'+L('출처: ','Source: ')+(c.src||[]).map(function(s){return /^https?:/.test(s)?'<a href="'+E(s)+'" target="_blank" rel="noopener">'+E(s.replace(/^https?:\/\//,'').split('/')[0])+'</a>':E(s)}).join(' · ')+' · '+L('정가, 확인일 ','List prices, checked ')+CAT.chk+'</div>';
